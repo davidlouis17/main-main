@@ -2,34 +2,34 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- iOS PWA Meta Tags (rapi jika ditambahkan ke Home Screen iPhone) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- iOS PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NYE 2026" />
-  <meta name="theme-color" content="#F7F4EE" />
+  <meta name="theme-color" content="#F5F2EB" />
   <title>Malam Tahun Baru 2026 — David</title>
 
-  <!-- Google Fonts: Fraunces (Editorial Serif), Plus Jakarta Sans (Clean UI), JetBrains Mono (Timestamps/Codes) -->
+  <!-- Fonts: Fraunces (Editorial Serif), Plus Jakarta Sans (Clean Sans), JetBrains Mono (Monospace) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#F7F4EE',
-            desk: '#EAE4D7',
-            ink: '#1E1E1C',
-            muted: '#6B655B',
+            paper: '#F5F2EB',
+            desk: '#E6E1D6',
+            ink: '#1E1E1E',
+            muted: '#666158',
             sage: '#3D6B52',
+            sageSoft: '#EAF1EC',
             terracotta: '#C85A32',
-            butter: '#F2E2A4',
+            butter: '#F3E3A7',
           },
           fontFamily: {
             serif: ['"Fraunces"', 'Georgia', 'serif'],
@@ -42,53 +42,51 @@
   </script>
 
   <style>
-    /* Indie-editorial & tactile zine aesthetic */
     body {
-      background-color: #EAE4D7;
-      color: #1E1E1C;
+      background-color: #E6E1D6;
+      color: #1E1E1E;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Subtle paper grain & dot-grid texture */
+    /* Warm indie-editorial zine paper texture */
     .paper-sheet {
-      background-color: #F7F4EE;
-      background-image:
-        radial-gradient(rgba(30, 30, 28, 0.065) 1px, transparent 1px);
+      background-color: #F5F2EB;
+      background-image: radial-gradient(rgba(30, 30, 30, 0.06) 1px, transparent 1px);
       background-size: 16px 16px;
     }
 
-    /* Crisp 1px solid border + subtle tactile offset shadow */
+    /* Crisp 2px solid #1E1E1E borders + hard drop-shadow */
     .zine-card {
       background-color: #FFFFFF;
-      border: 1px solid #1E1E1C;
-      border-radius: 12px;
-      box-shadow: 2px 2px 0px #1E1E1C;
+      border: 2px solid #1E1E1E;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0px #1E1E1E;
     }
 
     .zine-card-warm {
-      background-color: #F7F4EE;
-      border: 1px solid #1E1E1C;
-      border-radius: 12px;
-      box-shadow: 2px 2px 0px #1E1E1C;
+      background-color: #F5F2EB;
+      border: 2px solid #1E1E1E;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0px #1E1E1E;
     }
 
     .zine-btn {
-      border: 1px solid #1E1E1C;
+      border: 2px solid #1E1E1E;
       border-radius: 10px;
-      box-shadow: 2px 2px 0px #1E1E1C;
-      transition: transform 90ms ease, box-shadow 90ms ease, background-color 140ms ease;
+      box-shadow: 2px 2px 0px #1E1E1E;
+      transition: transform 80ms ease, box-shadow 80ms ease, background-color 140ms ease;
     }
 
     .zine-btn:active {
       transform: translate(2px, 2px);
-      box-shadow: 0px 0px 0px #1E1E1C;
+      box-shadow: 0px 0px 0px #1E1E1E;
     }
 
     /* Floating Ojol Notification Banner */
     #ojol-notif-banner {
       transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
-      transform: translate(-50%, -130%);
+      transform: translate(-50%, -140%);
       opacity: 0;
       pointer-events: none;
     }
@@ -98,51 +96,7 @@
       pointer-events: auto;
     }
 
-    /* Subtle paper grain & dot-grid texture */
-    .paper-sheet {
-      background-color: #F6F2E9;
-      background-image:
-        radial-gradient(rgba(31, 30, 28, 0.065) 1px, transparent 1px);
-      background-size: 16px 16px;
-    }
-
-    /* Crisp 1px solid border + subtle tactile offset shadow */
-    .zine-card {
-      background-color: #FFFFFF;
-      border: 1px solid #1F1E1C;
-      border-radius: 12px;
-      box-shadow: 2px 2px 0px #1F1E1C;
-    }
-
-    .zine-card-warm {
-      background-color: #F6F2E9;
-      border: 1px solid #1F1E1C;
-      border-radius: 12px;
-      box-shadow: 2px 2px 0px #1F1E1C;
-    }
-
-    .zine-btn {
-      border: 1px solid #1F1E1C;
-      border-radius: 10px;
-      box-shadow: 2px 2px 0px #1F1E1C;
-      transition: transform 90ms ease, box-shadow 90ms ease, background-color 140ms ease;
-    }
-
-    .zine-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0px 0px 0px #1F1E1C;
-    }
-
-    /* Subtle sage pulse for live status */
-    @keyframes sagePulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.4; }
-    }
-    .pulse-dot {
-      animation: sagePulse 1.8s ease-in-out infinite;
-    }
-
-    /* Smooth motor movement along route track */
+    /* Smooth motorbike movement along route track */
     .motor-marker {
       transition: left 480ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -165,32 +119,6 @@
     .coin-spinning {
       animation: coinSpin 680ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    /* Custom tactile checkbox */
-    .zine-check {
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border: 1px solid #1F1E1C;
-      border-radius: 5px;
-      background-color: #FFFFFF;
-      display: grid;
-      place-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 140ms ease;
-    }
-    .zine-check:checked {
-      background-color: #3D6B52;
-    }
-    .zine-check:checked::after {
-      content: '';
-      width: 9px;
-      height: 5px;
-      border-left: 1.75px solid #F7F4EE;
-      border-bottom: 1.75px solid #F7F4EE;
-      transform: rotate(-45deg) translate(1px, -1px);
-    }
   </style>
 </head>
 <body class="min-h-screen flex justify-center sm:py-6 px-0 sm:px-4">
@@ -201,11 +129,11 @@
     role="status"
     aria-live="polite"
     onclick="hideNotifBanner()"
-    class="fixed top-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[406px] bg-white border border-ink rounded-2xl p-3.5 shadow-[3px_3px_0px_#1E1E1C] cursor-pointer"
+    class="fixed top-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[406px] bg-white border-2 border-ink rounded-2xl p-3.5 shadow-[4px_4px_0px_#1E1E1E] cursor-pointer"
   >
     <div class="flex items-start gap-3">
-      <div class="w-10 h-10 rounded-xl bg-sage text-paper border border-ink flex items-center justify-center shrink-0">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <div class="w-10 h-10 rounded-xl bg-sage text-paper border-2 border-ink flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="5.5" cy="16.5" r="3"></circle>
           <circle cx="18.5" cy="16.5" r="3"></circle>
           <path d="M8.5 16.5h4.5l2.5-6.5h-4"></path>
@@ -215,7 +143,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="flex items-center justify-between gap-2">
-          <span id="notif-sender" class="text-[12px] font-bold text-sage truncate">David (Driver)</span>
+          <span id="notif-title" class="text-[12.5px] font-bold text-sage truncate">David (Driver)</span>
           <span id="notif-time" class="font-mono text-[10px] text-muted shrink-0">Baru saja</span>
         </div>
         <p id="notif-body" class="text-[13px] font-medium text-ink leading-snug mt-0.5">
@@ -225,24 +153,28 @@
     </div>
   </div>
 
-  <!-- Mobile-first container (max 430px) -->
-  <main class="paper-sheet w-full max-w-[430px] min-h-screen sm:min-h-0 sm:rounded-[20px] sm:border sm:border-ink sm:shadow-[4px_4px_0px_#1E1E1C] flex flex-col overflow-hidden">
+  <!-- Mobile-first container -->
+  <main class="paper-sheet w-full max-w-[430px] min-h-screen sm:min-h-0 sm:rounded-[20px] sm:border-2 sm:border-ink sm:shadow-[5px_5px_0px_#1E1E1E] flex flex-col overflow-hidden">
+
+    <!-- ================= FIREBASE ERROR WARNING BAR ================= -->
+    <div id="firebase-error-bar" class="hidden bg-red-600 text-white px-4 py-2.5 text-[12px] font-semibold border-b-2 border-ink leading-snug">
+      Gagal sinkronisasi Firebase (Permission Denied). Pastikan Firestore Rules mengizinkan read/write.
+    </div>
 
     <!-- ================= HEADER ================= -->
-    <header class="px-5 pt-5 pb-4 border-b border-ink/20">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <span class="font-mono text-[10px] font-medium tracking-wider uppercase px-2.5 py-1 rounded-full bg-butter border border-ink text-ink">
+    <header class="px-5 pt-5 pb-4 border-b-2 border-ink/15">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="font-mono text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-butter border-2 border-ink text-ink">
           31 DES 2026 • SURABAYA
         </span>
 
-        <!-- Aktifkan Suara & Notif Bell Button -->
         <button
           id="notif-bell-btn"
           type="button"
           onclick="enableNotifications()"
-          class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-ink text-ink shadow-[1.5px_1.5px_0px_#1E1E1C] active:translate-y-0.5 transition-all"
+          class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border-2 border-ink text-ink shadow-[2px_2px_0px_#1E1E1E] active:translate-y-0.5 transition-all"
         >
-          <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3.5 h-3.5 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
@@ -252,7 +184,7 @@
 
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h1 class="font-serif italic font-bold text-[28px] leading-tight text-ink">
+          <h1 class="font-serif italic font-bold text-[30px] leading-tight text-ink">
             Malam Tahun Baru
           </h1>
           <p class="text-[12.5px] text-muted mt-0.5">
@@ -260,42 +192,41 @@
           </p>
         </div>
 
-        <!-- Discreet Mode Driver Indicator (shown when active) -->
+        <!-- Mode Driver badge (shown only when in Driver Mode) -->
         <button
           id="driver-mode-pill"
           type="button"
           onclick="toggleDriverMode(false)"
-          class="hidden font-mono text-[10px] font-semibold uppercase px-2 py-1 rounded-md bg-sage text-paper border border-ink shrink-0"
+          class="hidden font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-sage text-paper border-2 border-ink shrink-0"
           title="Ketuk untuk keluar dari Mode Driver"
         >
-          Mode Driver ✕
+          Driver ✕
         </button>
       </div>
 
-      <!-- Dual Live Countdown Strip -->
-      <div class="mt-3 grid grid-cols-2 gap-2">
-        <div class="bg-white border border-ink rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1E1E1C]">
-          <span class="block text-[10px] font-mono uppercase text-muted">Jemput 19.00</span>
-          <span id="countdown-pickup" class="font-mono text-[12.5px] font-semibold text-ink">--j --m --d</span>
+      <!-- Dual Countdown Boxes -->
+      <div class="mt-3.5 grid grid-cols-2 gap-2.5">
+        <div class="bg-white border-2 border-ink rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1E1E1E]">
+          <span class="block text-[10px] font-mono font-semibold uppercase text-muted">JEMPUT 19.00</span>
+          <span id="countdown-pickup" class="font-mono text-[13px] font-bold text-ink">--j --m --d</span>
         </div>
-        <div class="bg-white border border-ink rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1E1E1C]">
-          <span class="block text-[10px] font-mono uppercase text-terracotta">Fireworks 00.00</span>
-          <span id="countdown-fireworks" class="font-mono text-[12.5px] font-semibold text-ink">--j --m --d</span>
+        <div class="bg-white border-2 border-ink rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1E1E1E]">
+          <span class="block text-[10px] font-mono font-semibold uppercase text-terracotta">FIREWORKS 00.00</span>
+          <span id="countdown-fireworks" class="font-mono text-[13px] font-bold text-ink">--j --m --d</span>
         </div>
       </div>
 
-      <!-- 3-Tab Navigation -->
-      <nav class="mt-4 grid grid-cols-3 gap-1.5" role="tablist" aria-label="Navigasi utama">
+      <!-- 3 Navigation Tabs -->
+      <nav class="mt-4 grid grid-cols-3 gap-2" role="tablist" aria-label="Navigasi utama">
         <button
           id="tab-btn-tracker"
           type="button"
           role="tab"
           aria-selected="true"
           onclick="switchTab('tracker')"
-          class="zine-btn py-2 px-2 text-[11.5px] font-semibold flex flex-col items-center justify-center gap-1 bg-ink text-paper"
+          class="zine-btn py-2 px-2 text-[11.5px] font-bold flex flex-col items-center justify-center gap-1 bg-ink text-paper"
         >
-          <!-- Minimalist Motorcycle SVG -->
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="5.5" cy="16.5" r="3"></circle>
             <circle cx="18.5" cy="16.5" r="3"></circle>
             <path d="M8.5 16.5h4.5l2.5-6.5h-4"></path>
@@ -311,9 +242,9 @@
           role="tab"
           aria-selected="false"
           onclick="switchTab('route')"
-          class="zine-btn py-2 px-2 text-[11.5px] font-semibold flex flex-col items-center justify-center gap-1 bg-white text-ink"
+          class="zine-btn py-2 px-2 text-[11.5px] font-bold flex flex-col items-center justify-center gap-1 bg-white text-ink"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
             <circle cx="12" cy="11" r="2.2"></circle>
           </svg>
@@ -326,9 +257,9 @@
           role="tab"
           aria-selected="false"
           onclick="switchTab('cards')"
-          class="zine-btn py-2 px-2 text-[11.5px] font-semibold flex flex-col items-center justify-center gap-1 bg-white text-ink"
+          class="zine-btn py-2 px-2 text-[11.5px] font-bold flex flex-col items-center justify-center gap-1 bg-white text-ink"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="4" width="13" height="16" rx="2"></rect>
             <path d="M8 2h10a2 2 0 0 1 2 2v14"></path>
           </svg>
@@ -337,47 +268,106 @@
       </nav>
     </header>
 
-    <!-- ================= TAB 1: DRIVER TRACKER (MOTOR) ================= -->
+    <!-- ================= TAB 1: DRIVER TRACKER ================= -->
     <section id="panel-tracker" class="px-5 py-5 space-y-4 flex-1">
 
-      <!-- Main Parody Ojol Motor Card -->
-      <article class="zine-card p-4">
-        <!-- Status Row -->
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sage/10 border border-sage/35">
-            <span id="status-badge-text" class="font-mono text-[10px] font-semibold tracking-wide text-sage uppercase">
-              PERSIAPAN
-            </span>
+      <!-- DRIVER MODE CONTROL PANEL (TOP OF TAB 1 WHEN isDriver === true) -->
+      <article id="driver-control-panel" class="hidden zine-card p-4 bg-sageSoft space-y-4">
+        <div class="flex items-center justify-between border-b-2 border-ink/15 pb-2.5">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-sage">Panel Kontrol Driver</span>
+            <h2 class="font-serif font-bold text-[18px] text-ink">Panel Kontrol Driver (David)</h2>
           </div>
-          <span id="stage-counter" class="font-mono text-[11px] text-muted">
+          <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sage text-paper border border-ink">DRIVER</span>
+        </div>
+
+        <!-- Passenger's Fairway Nine Vote Display -->
+        <div class="bg-white border-2 border-ink rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <span class="text-[11.5px] font-semibold text-muted">Pilihan Fairway Nine dia:</span>
+          <span id="driver-fairway-badge" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-paper border border-ink text-ink">
+            Belum pilih
+          </span>
+        </div>
+
+        <!-- 8 Status Buttons -->
+        <div>
+          <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-2">
+            1. Update Status Perjalanan (Kirim Notif Otomatis)
+          </p>
+          <div id="driver-status-buttons" class="grid grid-cols-1 gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Pings & Custom Message -->
+        <div class="border-t-2 border-dashed border-ink/20 pt-3">
+          <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-2">
+            2. Kirim Ping / Pesan ke Penumpang
+          </p>
+          <div class="flex flex-wrap gap-1.5 mb-2.5">
+            <button type="button" onclick="sendDriverPing('Aku udah di depan kost ya!')" class="text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-white border-2 border-ink text-ink hover:bg-butter">
+              Aku udah di depan kost ya!
+            </button>
+            <button type="button" onclick="sendDriverPing('Jangan lupa jaket ya')" class="text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-white border-2 border-ink text-ink hover:bg-butter">
+              Jangan lupa jaket ya
+            </button>
+            <button type="button" onclick="sendDriverPing('Siap-siap yuk!')" class="text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-white border-2 border-ink text-ink hover:bg-butter">
+              Siap-siap yuk!
+            </button>
+          </div>
+          <form onsubmit="handleCustomDriverPing(event)" class="flex gap-2">
+            <input
+              id="driver-custom-input"
+              type="text"
+              placeholder="Tulis pesan untuk dia..."
+              class="flex-1 text-[12.5px] px-3 py-2 rounded-lg border-2 border-ink bg-white text-ink focus:outline-none"
+            />
+            <button type="submit" class="zine-btn bg-sage text-paper text-[12px] font-bold px-3.5 py-2 shrink-0">
+              Kirim
+            </button>
+          </form>
+        </div>
+
+        <!-- Backup WhatsApp Ping -->
+        <div class="border-t-2 border-dashed border-ink/20 pt-3">
+          <button
+            type="button"
+            onclick="sendWhatsAppPing()"
+            class="zine-btn w-full bg-white text-ink text-[12px] font-bold py-2.5 px-3 flex items-center justify-center gap-2 hover:bg-butter/60"
+          >
+            <svg class="w-4 h-4 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Kirim Ping ke WA (Jika Layar HP Dikunci)</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- MAIN STATUS & DRIVER PROFILE CARD -->
+      <article class="zine-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span id="status-badge-text" class="font-mono text-[10.5px] font-bold tracking-wide uppercase px-2.5 py-1 rounded-full bg-sageSoft border-2 border-ink text-sage">
+            PERSIAPAN
+          </span>
+          <span id="stage-counter" class="font-mono text-[11px] font-semibold text-muted">
             01/08
           </span>
         </div>
 
-        <!-- Status Headline -->
-        <p id="status-message" class="font-serif text-[19px] leading-snug text-ink mb-2">
+        <p id="status-message" class="font-serif text-[20px] leading-snug text-ink mb-4">
           Lagi siap-siap &amp; panasin motor
         </p>
 
-        <!-- Latest Custom Ping from Driver (if any) -->
-        <div id="driver-ping-box" class="hidden mb-4 bg-butter/50 border border-ink rounded-lg px-3 py-2 text-[12px] text-ink">
-          <div class="flex items-center justify-between gap-2 mb-0.5">
-            <span class="font-mono text-[10px] font-semibold uppercase text-terracotta">Pesan dari David</span>
-            <span id="driver-ping-time" class="font-mono text-[10px] text-muted"></span>
-          </div>
-          <p id="driver-ping-text" class="font-medium leading-snug"></p>
-        </div>
-
-        <!-- Motor Progress Track -->
+        <!-- Motorbike Progress Track (4 Stops) -->
         <div class="pt-6 pb-2 px-1 mb-4">
           <div class="relative">
-            <div class="h-[2.5px] bg-ink/15 rounded-full w-full"></div>
-            <div id="route-fill" class="h-[2.5px] bg-sage rounded-full absolute top-0 left-0 transition-all duration-500" style="width: 0%;"></div>
+            <div class="h-[3px] bg-ink/15 rounded-full w-full"></div>
+            <div id="route-fill" class="h-[3px] bg-sage rounded-full absolute top-0 left-0 transition-all duration-500" style="width: 0%;"></div>
 
-            <!-- Moving Minimalist Motor Icon -->
+            <!-- Moving Motorbike Marker -->
             <div id="motor-marker" class="motor-marker absolute -top-7 -translate-x-1/2" style="left: 0%;">
-              <div class="bg-paper border border-ink rounded-md px-1.5 py-0.5 shadow-[1.5px_1.5px_0px_#1E1E1C]">
-                <svg class="w-4 h-4 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <div class="bg-paper border-2 border-ink rounded-md px-1.5 py-0.5 shadow-[1.5px_1.5px_0px_#1E1E1E]">
+                <svg class="w-4 h-4 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="5.5" cy="16.5" r="3"></circle>
                   <circle cx="18.5" cy="16.5" r="3"></circle>
                   <path d="M8.5 16.5h4.5l2.5-6.5h-4"></path>
@@ -388,15 +378,15 @@
             </div>
 
             <!-- 4 Milestone Dots -->
-            <div class="flex justify-between items-center relative -top-[5.5px]">
-              <span class="stop-dot w-2.5 h-2.5 rounded-full border border-ink bg-sage"></span>
-              <span class="stop-dot w-2.5 h-2.5 rounded-full border border-ink bg-white"></span>
-              <span class="stop-dot w-2.5 h-2.5 rounded-full border border-ink bg-white"></span>
-              <span class="stop-dot w-2.5 h-2.5 rounded-full border border-ink bg-white"></span>
+            <div class="flex justify-between items-center relative -top-[6px]">
+              <span class="stop-dot w-3 h-3 rounded-full border-2 border-ink bg-sage"></span>
+              <span class="stop-dot w-3 h-3 rounded-full border-2 border-ink bg-white"></span>
+              <span class="stop-dot w-3 h-3 rounded-full border-2 border-ink bg-white"></span>
+              <span class="stop-dot w-3 h-3 rounded-full border-2 border-ink bg-white"></span>
             </div>
           </div>
 
-          <div class="grid grid-cols-4 text-[10px] font-mono text-muted mt-1.5">
+          <div class="grid grid-cols-4 text-[10px] font-mono font-semibold text-muted mt-1.5">
             <span class="text-left">Kost</span>
             <span class="text-center">JJ Lake</span>
             <span class="text-center">Fairway</span>
@@ -404,224 +394,247 @@
           </div>
         </div>
 
-        <!-- Driver Profile (David - Motor) — Tap badge 5x to enter Driver Mode -->
-        <div class="border-t border-dashed border-ink/25 pt-3.5">
+        <!-- Driver Profile (Tap avatar 5x to toggle Driver Mode) -->
+        <div class="border-t-2 border-dashed border-ink/20 pt-3.5">
           <div class="flex items-center gap-3 mb-3">
             <button
               type="button"
-              onclick="handleDriverBadgeTap()"
+              onclick="handleAvatarTap()"
               aria-label="Profil Driver David"
-              class="w-11 h-11 rounded-full bg-butter border border-ink flex items-center justify-center shrink-0 active:scale-95 transition-transform"
+              class="w-12 h-12 rounded-full bg-butter border-2 border-ink flex items-center justify-center shrink-0 active:scale-95 transition-transform"
             >
-              <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="8.5" r="3.5"></circle>
                 <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"></path>
               </svg>
             </button>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <h2 id="driver-name" class="text-[15px] font-bold text-ink truncate">David</h2>
-                <span id="driver-rating" class="font-mono text-[10.5px] font-medium text-ink bg-paper border border-ink/30 px-2 py-0.5 rounded-md shrink-0">
+                <h2 class="text-[16px] font-bold text-ink truncate">David</h2>
+                <span class="font-mono text-[11px] font-bold text-ink bg-paper border-2 border-ink px-2 py-0.5 rounded-md shrink-0">
                   5.0 ★
                 </span>
               </div>
-              <p id="driver-subtitle" class="text-[11.5px] text-muted mt-0.5">
+              <p class="text-[11.5px] text-muted mt-0.5">
                 Driver Eksklusif NYE • Armada Motor Pribadi
               </p>
             </div>
           </div>
 
-          <!-- Motor Specs Badges -->
-          <div id="motor-specs" class="flex flex-wrap gap-1.5">
-            <!-- Rendered from CONFIG -->
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Nyetir kalem &amp; aman</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Anti-macet malam tahun baru</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Siap jadi fotografer dadakan</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Antar jemput sampai depan kost</span>
           </div>
         </div>
       </article>
 
-      <!-- ================= DRIVER CONTROL PANEL (HIDDEN BY DEFAULT) ================= -->
-      <article id="driver-control-panel" class="hidden zine-card p-4 border-sage bg-[#F3F8F5] space-y-4">
-        <div class="flex items-center justify-between border-b border-ink/15 pb-2.5">
+      <!-- RIWAYAT PESAN TERAKHIR CARD (VISIBLE TO BOTH SIDES) -->
+      <article id="last-event-card" class="zine-card-warm p-3.5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">
+            Riwayat Pesan Terakhir
+          </span>
+          <span id="last-event-time" class="font-mono text-[10px] text-muted">—</span>
+        </div>
+        <p id="last-event-sender" class="text-[11.5px] font-bold text-sage hidden"></p>
+        <p id="last-event-body" class="text-[12.5px] font-medium text-ink leading-snug">
+          Belum ada pesan masuk.
+        </p>
+      </article>
+
+      <!-- PASSENGER VIEW CARDS (SHOWN WHEN !isDriver) -->
+      <div id="passenger-controls" class="space-y-4">
+        <!-- Kirim Pesan Cepat ke Driver -->
+        <article class="zine-card p-4 space-y-3">
           <div>
-            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-sage">Panel Kontrol David</span>
-            <h3 class="font-serif font-bold text-[16px] text-ink">Update Status Real-Time</h3>
+            <p class="text-[13px] font-bold text-ink">Kirim Pesan Cepat ke Driver</p>
+            <p class="text-[11.5px] text-muted">Langsung muncul notifikasi di HP David.</p>
           </div>
-          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sage text-paper">DRIVER</span>
-        </div>
 
-        <!-- Incoming Reply from Passenger -->
-        <div id="driver-inbox-box" class="hidden bg-white border border-ink rounded-lg p-3">
-          <div class="flex items-center justify-between gap-2 mb-0.5">
-            <span class="font-mono text-[10px] font-bold uppercase text-terracotta">Balasan Penumpang</span>
-            <span id="driver-inbox-time" class="font-mono text-[10px] text-muted"></span>
-          </div>
-          <p id="driver-inbox-text" class="text-[13px] font-semibold text-ink"></p>
-        </div>
-
-        <!-- 8 Preset Ojol Statuses -->
-        <div>
-          <p class="font-mono text-[10px] uppercase tracking-wider text-muted mb-2">
-            1. Pilih Status Perjalanan (Otomatis kirim notif)
-          </p>
-          <div id="driver-status-buttons" class="grid grid-cols-1 gap-1.5">
-            <!-- Rendered from CONFIG -->
-          </div>
-        </div>
-
-        <!-- Quick Custom Ping -->
-        <div class="border-t border-dashed border-ink/20 pt-3">
-          <p class="font-mono text-[10px] uppercase tracking-wider text-muted mb-2">
-            2. Kirim Ping / Pesan Cepat ke HP Dia
-          </p>
-          <div class="flex flex-wrap gap-1.5 mb-2">
-            <button type="button" onclick="sendDriverPing('Udah di depan pagar nih!')" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-ink text-ink hover:bg-butter/60">
-              "Udah di depan pagar nih!"
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="sendPassengerMessage('Oke, bentar lagi turun!')" class="zine-btn bg-paper text-ink text-[11.5px] font-semibold px-3 py-1.5">
+              Oke, bentar lagi turun!
             </button>
-            <button type="button" onclick="sendDriverPing('Mau dibawain minum dulu?')" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-ink text-ink hover:bg-butter/60">
-              "Mau dibawain minum dulu?"
+            <button type="button" onclick="sendPassengerMessage('Hati-hati di jalan ya')" class="zine-btn bg-paper text-ink text-[11.5px] font-semibold px-3 py-1.5">
+              Hati-hati di jalan ya
+            </button>
+            <button type="button" onclick="sendPassengerMessage('Tunggu 5 menit ya')" class="zine-btn bg-paper text-ink text-[11.5px] font-semibold px-3 py-1.5">
+              Tunggu 5 menit ya
             </button>
           </div>
-          <form onsubmit="handleCustomPingSubmit(event)" class="flex gap-1.5">
+
+          <form onsubmit="handleCustomPassengerMsg(event)" class="flex gap-2 pt-1">
             <input
-              id="custom-ping-input"
+              id="passenger-custom-input"
               type="text"
-              placeholder="Tulis pesan singkat..."
-              class="flex-1 text-[12px] px-3 py-2 rounded-lg border border-ink bg-white text-ink focus:outline-none"
+              placeholder="Atau ketik pesan ke David..."
+              class="flex-1 text-[12.5px] px-3 py-2 rounded-lg border-2 border-ink bg-paper text-ink focus:outline-none"
             />
-            <button type="submit" class="zine-btn bg-sage text-paper text-[12px] font-semibold px-3.5 py-2 shrink-0">
+            <button type="submit" class="zine-btn bg-ink text-paper text-[12px] font-bold px-3.5 py-2 shrink-0">
               Kirim
             </button>
           </form>
-        </div>
 
-        <!-- Backup WhatsApp Ping (untuk notifikasi lock-screen iPhone) -->
-        <div class="border-t border-dashed border-ink/20 pt-3">
-          <p class="font-mono text-[10px] uppercase tracking-wider text-muted mb-2">
-            3. Cadangan Notif Bar iPhone (Jika Browser Ditutup)
+          <p id="passenger-sent-note" class="hidden text-[11.5px] font-semibold text-sage"></p>
+        </article>
+
+        <!-- Keputusan Fairway Nine Mall -->
+        <article class="zine-card-warm p-4">
+          <p class="text-[13px] font-bold text-ink mb-2.5">
+            Keputusan Fairway Nine Mall nanti?
           </p>
-          <button
-            type="button"
-            onclick="sendWhatsAppPing()"
-            class="zine-btn w-full bg-white text-ink text-[12px] font-semibold py-2 px-3 flex items-center justify-center gap-2 hover:bg-butter/50"
-          >
-            <svg class="w-4 h-4 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-            <span>Kirim Ping ke WA</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- ================= CUSTOMER QUICK-REPLY CARD ================= -->
-      <article id="customer-reply-card" class="zine-card-warm p-4 space-y-3">
-        <div>
-          <p class="text-[12.5px] font-semibold text-ink">
-            Kirim Pesan Cepat ke Driver
-          </p>
-          <p class="text-[11px] text-muted">
-            Langsung muncul sebagai notifikasi di HP David.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="sendPassengerReply('Oke, bentar lagi turun!')" class="zine-btn bg-white text-ink text-[11.5px] font-medium px-3 py-1.5">
-            Oke, bentar lagi turun!
-          </button>
-          <button type="button" onclick="sendPassengerReply('Hati-hati di jalan ya')" class="zine-btn bg-white text-ink text-[11.5px] font-medium px-3 py-1.5">
-            Hati-hati di jalan ya
-          </button>
-          <button type="button" onclick="sendPassengerReply('Tunggu 5 menit ya')" class="zine-btn bg-white text-ink text-[11.5px] font-medium px-3 py-1.5">
-            Tunggu 5 menit ya
-          </button>
-        </div>
-
-        <form onsubmit="handleCustomReplySubmit(event)" class="flex gap-1.5 pt-1">
-          <input
-            id="passenger-reply-input"
-            type="text"
-            placeholder="Atau ketik pesan ke David..."
-            class="flex-1 text-[12px] px-3 py-2 rounded-lg border border-ink bg-white text-ink focus:outline-none"
-          />
-          <button type="submit" class="zine-btn bg-ink text-paper text-[12px] font-semibold px-3.5 py-2 shrink-0">
-            Kirim
-          </button>
-        </form>
-
-        <p id="passenger-reply-feedback" class="hidden text-[11px] font-medium text-sage"></p>
-      </article>
-
-      <!-- Mini Widget: Keputusan Fairway Nine (Synced Real-Time) -->
-      <article class="zine-card-warm p-4">
-        <p class="text-[12.5px] font-semibold text-ink mb-2">
-          Keputusan Fairway Nine Mall nanti?
-        </p>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="setFairwayChoice('gas')" data-fairway="gas" class="fairway-pill zine-btn text-[12px] font-medium py-2 px-2.5 bg-white text-ink">
-            Gas Mampir
-          </button>
-          <button type="button" onclick="setFairwayChoice('skip')" data-fairway="skip" class="fairway-pill zine-btn text-[12px] font-medium py-2 px-2.5 bg-white text-ink">
-            Skip Langsung Spazio
-          </button>
-        </div>
-        <p id="fairway-note" class="text-[11.5px] text-sage font-medium mt-2 hidden"></p>
-      </article>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onclick="voteFairway('gas')"
+              data-fairway="gas"
+              class="fairway-btn zine-btn text-[12px] font-bold py-2.5 px-2.5 bg-white text-ink"
+            >
+              Gas Mampir
+            </button>
+            <button
+              type="button"
+              onclick="voteFairway('skip')"
+              data-fairway="skip"
+              class="fairway-btn zine-btn text-[12px] font-bold py-2.5 px-2.5 bg-white text-ink"
+            >
+              Skip Langsung Spazio
+            </button>
+          </div>
+          <p id="fairway-feedback" class="text-[11.5px] text-sage font-semibold mt-2.5 hidden"></p>
+        </article>
+      </div>
     </section>
 
     <!-- ================= TAB 2: RUTE & JADWAL ================= -->
     <section id="panel-route" class="hidden px-5 py-5 space-y-4 flex-1">
-      <div class="flex items-end justify-between gap-2">
-        <div>
-          <h2 class="font-serif italic font-bold text-[22px] text-ink leading-tight">
-            Rute &amp; Jadwal
-          </h2>
-          <p class="text-[12.5px] text-muted mt-0.5">
-            Centang bareng tiap agenda yang sudah lewat
-          </p>
-        </div>
-        <span id="done-counter" class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-white border border-ink text-ink shrink-0">
-          0/6 selesai
-        </span>
+      <div>
+        <h2 class="font-serif italic font-bold text-[24px] text-ink leading-tight">
+          Rute &amp; Jadwal
+        </h2>
+        <p class="text-[12.5px] text-muted mt-0.5">
+          4 titik perjalanan malam tahun baru di Surabaya Barat.
+        </p>
       </div>
 
-      <div id="rundown-list" class="space-y-2.5">
-        <!-- Rendered from CONFIG -->
+      <div class="space-y-3">
+        <!-- Stop 1 -->
+        <article class="zine-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-mono text-[11px] font-bold text-terracotta">19.00 WIB</span>
+            <a href="https://maps.app.goo.gl/er8pf429ZYMc96UVA?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ink bg-butter border-2 border-ink rounded-lg px-2.5 py-0.5 hover:bg-paper transition-colors">
+              <span>Buka di Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <h3 class="text-[15px] font-bold text-ink">1. Jemput di Kost</h3>
+          <p class="text-[12.5px] text-muted mt-0.5">
+            Titik penjemputan awal. Berangkat santai naik motor sebelum puncak macet malam tahun baru.
+          </p>
+        </article>
+
+        <!-- Stop 2 -->
+        <article class="zine-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-mono text-[11px] font-bold text-terracotta">19.30 – 21.15 WIB</span>
+            <a href="https://maps.app.goo.gl/9FXJYXUYG96r8rzE9?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ink bg-butter border-2 border-ink rounded-lg px-2.5 py-0.5 hover:bg-paper transition-colors">
+              <span>Buka di Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <h3 class="text-[15px] font-bold text-ink">2. JJ Lake Cafe</h3>
+          <p class="text-[12.5px] text-muted mt-0.5">
+            Ngobrol santai, makan/minum, dan main Kartu Ngobrol di tepi danau.
+          </p>
+        </article>
+
+        <!-- Stop 3 -->
+        <article class="zine-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-mono text-[11px] font-bold text-terracotta">21.15 – 22.00 WIB</span>
+            <a href="https://maps.app.goo.gl/canDQjFpsKrr7BAf7?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ink bg-butter border-2 border-ink rounded-lg px-2.5 py-0.5 hover:bg-paper transition-colors">
+              <span>Buka di Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <h3 class="text-[15px] font-bold text-ink">3. Fairway Nine Mall (Opsional)</h3>
+          <p class="text-[12.5px] text-muted mt-0.5">
+            Mampir jalan santai / window shopping kalau masih kepagian buat ke Spazio.
+          </p>
+        </article>
+
+        <!-- Stop 4 -->
+        <article class="zine-card p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-mono text-[11px] font-bold text-terracotta">22.30 – 00.15 WIB</span>
+            <a href="https://maps.app.goo.gl/2yz6zicWvTJHkoKs7?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ink bg-butter border-2 border-ink rounded-lg px-2.5 py-0.5 hover:bg-paper transition-colors">
+              <span>Buka di Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <h3 class="text-[15px] font-bold text-ink">4. Spazio Building</h3>
+          <p class="text-[12.5px] text-muted mt-0.5">
+            Nonton DJ, countdown bareng, dan lihat fireworks tepat pukul 00.00 menuju 2027!
+          </p>
+        </article>
       </div>
     </section>
 
     <!-- ================= TAB 3: KARTU NGOBROL & LEMPAR KOIN ================= -->
     <section id="panel-cards" class="hidden px-5 py-5 space-y-5 flex-1">
       <div>
-        <h2 class="font-serif italic font-bold text-[22px] text-ink leading-tight">
+        <h2 class="font-serif italic font-bold text-[24px] text-ink leading-tight">
           Kartu Ngobrol
         </h2>
         <p class="text-[12.5px] text-muted mt-0.5">
-          Biar obrolan di JJ Lake Cafe makin seru &amp; mengalir.
+          36 pertanyaan seru ala Gen Z buat nemenin nongkrong di JJ Lake.
         </p>
       </div>
 
       <!-- Category Filter Pills -->
-      <div class="flex flex-wrap gap-1.5" id="card-filter-group">
-        <!-- Rendered from CONFIG -->
+      <div id="card-category-pills" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter kategori kartu">
+        <button type="button" onclick="filterCards('Semua')" data-cat="Semua" class="cat-pill text-[11px] font-bold px-2.5 py-1 rounded-full border-2 border-ink bg-ink text-paper transition-colors">
+          Semua
+        </button>
+        <button type="button" onclick="filterCards('Date Canceled')" data-cat="Date Canceled" class="cat-pill text-[11px] font-bold px-2.5 py-1 rounded-full border-2 border-ink bg-white text-ink transition-colors">
+          Date Canceled
+        </button>
+        <button type="button" onclick="filterCards('Ick & Flag')" data-cat="Ick & Flag" class="cat-pill text-[11px] font-bold px-2.5 py-1 rounded-full border-2 border-ink bg-white text-ink transition-colors">
+          Ick &amp; Flag
+        </button>
+        <button type="button" onclick="filterCards('Hot Takes')" data-cat="Hot Takes" class="cat-pill text-[11px] font-bold px-2.5 py-1 rounded-full border-2 border-ink bg-white text-ink transition-colors">
+          Hot Takes
+        </button>
+        <button type="button" onclick="filterCards('Deep Talk')" data-cat="Deep Talk" class="cat-pill text-[11px] font-bold px-2.5 py-1 rounded-full border-2 border-ink bg-white text-ink transition-colors">
+          Deep Talk
+        </button>
+        <button type="button" onclick="filterCards('Random')" data-cat="Random" class="cat-pill text-[11px] font-bold px-2.5 py-1 rounded-full border-2 border-ink bg-white text-ink transition-colors">
+          Random
+        </button>
       </div>
 
-      <!-- Stacked Playing-Card Container -->
+      <!-- Stacked Playing Card -->
       <div class="relative pt-2 pb-1">
-        <div class="absolute inset-x-3 top-0 bottom-3 bg-butter/70 border border-ink rounded-[14px] -rotate-1 pointer-events-none"></div>
-        <div class="absolute inset-x-1.5 top-1 bottom-2 bg-paper border border-ink rounded-[14px] rotate-1 pointer-events-none"></div>
+        <div class="absolute inset-x-3 top-0 bottom-3 bg-butter border-2 border-ink rounded-[14px] -rotate-1 pointer-events-none"></div>
+        <div class="absolute inset-x-1.5 top-1 bottom-2 bg-paper border-2 border-ink rounded-[14px] rotate-1 pointer-events-none"></div>
 
         <div
           id="active-card"
           onclick="drawNextCard()"
           role="button"
           tabindex="0"
-          aria-label="Ketuk untuk ambil kartu pertanyaan berikutnya"
+          aria-label="Ketuk untuk ganti kartu"
           class="relative zine-card min-h-[225px] p-5 flex flex-col justify-between cursor-pointer select-none"
         >
           <div class="flex items-center justify-between gap-2">
-            <span id="card-category-badge" class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-butter border border-ink text-ink">
-              Santai &amp; Receh
+            <span id="card-tag" class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-butter border-2 border-ink text-ink">
+              Date Canceled
             </span>
-            <span id="card-counter" class="font-mono text-[11px] text-muted">
-              01 / 21
+            <span id="card-counter" class="font-mono text-[11px] font-bold text-muted">
+              01 / 36
             </span>
           </div>
 
@@ -629,82 +642,71 @@
             ...
           </p>
 
-          <div class="flex items-center justify-between text-[11.5px] text-muted border-t border-ink/15 pt-3">
-            <span id="card-deck-hint">Ketuk kartu untuk ganti acak</span>
-            <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 3 21 3 21 8"></polyline>
-              <line x1="4" y1="20" x2="21" y2="3"></line>
-              <polyline points="21 16 21 21 16 21"></polyline>
-              <line x1="15" y1="15" x2="21" y2="21"></line>
-              <line x1="4" y1="4" x2="9" y2="9"></line>
-            </svg>
+          <div class="flex items-center justify-between text-[11.5px] text-muted border-t-2 border-ink/10 pt-3">
+            <span>Ketuk kartu untuk lanjut</span>
+            <span class="font-mono font-bold text-terracotta">NEXT →</span>
           </div>
         </div>
       </div>
 
-      <!-- Draw Button -->
-      <button
-        type="button"
-        onclick="drawNextCard()"
-        class="zine-btn w-full py-3 px-4 bg-sage text-paper font-semibold text-[13px] flex items-center justify-center gap-2"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-          <path d="M3 3v5h5"></path>
-          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-          <path d="M16 16h5v5"></path>
-        </svg>
-        <span>Ambil Kartu Berikutnya</span>
-      </button>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onclick="drawRandomCard()"
+          class="zine-btn py-2.5 px-3 bg-white text-ink font-bold text-[12.5px] flex items-center justify-center gap-1.5"
+        >
+          <span>Kartu Acak</span>
+        </button>
+        <button
+          type="button"
+          onclick="drawNextCard()"
+          class="zine-btn py-2.5 px-3 bg-sage text-paper font-bold text-[12.5px] flex items-center justify-center gap-1.5"
+        >
+          <span>Berikutnya →</span>
+        </button>
+      </div>
 
-      <!-- LEMPAR KOIN (COIN FLIP) -->
+      <!-- LEMPAR KOIN -->
       <article class="zine-card-warm p-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h3 class="font-serif italic font-bold text-[18px] text-ink">
-              Lempar Koin
-            </h3>
-            <p class="text-[12px] text-muted mt-0.5">
-              Buat mutusin hal spontan tanpa bingung lama.
-            </p>
+            <h3 class="font-serif italic font-bold text-[19px] text-ink">Lempar Koin</h3>
+            <p class="text-[12px] text-muted mt-0.5">Biar nggak bingung mutusin hal spontan.</p>
           </div>
-
-          <!-- Illustrated Coin -->
-          <div id="coin-disc" class="w-12 h-12 rounded-full bg-butter border border-ink shadow-[2px_2px_0px_#1F1E1C] flex items-center justify-center shrink-0">
-            <span id="coin-face" class="font-mono text-[10.5px] font-bold text-ink">A/B</span>
+          <div id="coin-disc" class="w-12 h-12 rounded-full bg-butter border-2 border-ink shadow-[2px_2px_0px_#1E1E1E] flex items-center justify-center shrink-0">
+            <span id="coin-face" class="font-mono text-[11px] font-bold text-ink">A/B</span>
           </div>
         </div>
 
-        <!-- Custom Side A / Side B Inputs -->
         <div class="grid grid-cols-2 gap-2 mt-3.5">
           <div>
-            <label for="coin-opt-a" class="block font-mono text-[10px] uppercase text-muted mb-1">Sisi A</label>
+            <label for="coin-opt-a" class="block font-mono text-[10px] font-bold uppercase text-muted mb-1">Pilihan A</label>
             <input
               id="coin-opt-a"
               type="text"
               value="Gas Fairway Nine"
-              class="w-full text-[12px] px-2.5 py-1.5 rounded-lg border border-ink bg-white text-ink focus:outline-none"
+              class="w-full text-[12px] px-2.5 py-1.5 rounded-lg border-2 border-ink bg-white text-ink focus:outline-none"
             />
           </div>
           <div>
-            <label for="coin-opt-b" class="block font-mono text-[10px] uppercase text-muted mb-1">Sisi B</label>
+            <label for="coin-opt-b" class="block font-mono text-[10px] font-bold uppercase text-muted mb-1">Pilihan B</label>
             <input
               id="coin-opt-b"
               type="text"
               value="Langsung Spazio"
-              class="w-full text-[12px] px-2.5 py-1.5 rounded-lg border border-ink bg-white text-ink focus:outline-none"
+              class="w-full text-[12px] px-2.5 py-1.5 rounded-lg border-2 border-ink bg-white text-ink focus:outline-none"
             />
           </div>
         </div>
 
         <div class="mt-3.5 flex items-center justify-between gap-3">
-          <p id="coin-result-text" class="text-[12px] font-medium text-ink leading-snug">
+          <p id="coin-result-text" class="text-[12.5px] font-semibold text-ink leading-snug">
             Siap dilempar buat keputusan cepat.
           </p>
           <button
             type="button"
             onclick="flipCoin()"
-            class="zine-btn bg-white text-ink text-[12px] font-semibold px-3.5 py-2 shrink-0"
+            class="zine-btn bg-white text-ink text-[12px] font-bold px-4 py-2 shrink-0"
           >
             Lempar
           </button>
@@ -713,726 +715,138 @@
     </section>
 
     <!-- Footer -->
-    <footer class="px-5 py-4 text-center border-t border-ink/15 mt-auto">
-      <p class="font-mono text-[10px] text-muted tracking-wide">
-        31 DES 2026 • SURABAYA BARAT • SELAMAT MENYAMBUT 2027
+    <footer class="px-5 py-4 text-center border-t-2 border-ink/10 mt-auto space-y-1">
+      <p class="font-mono text-[10px] font-semibold text-muted tracking-wide">
+        31 DES 2026 • SURABAYA BARAT • MENUJU 2027
+      </p>
+      <p class="font-mono text-[10.5px] font-medium text-muted/80 tracking-wide">
+        made in @dav.lw_
       </p>
     </footer>
   </main>
 
+  <!-- ================= FIREBASE v10.12.2 + APP LOGIC ================= -->
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
-    /* =====================================================================
-       CONFIG — Paste Firebase Config kamu di sini saat deploy ke Vercel!
-       (Jika dibiarkan null, app otomatis memakai config bawaan environment
-       atau masuk ke Mode Demo lokal.)
-       ===================================================================== */
-    const CONFIG = {
-      // =====================================================================
-      // FIREBASE CONFIG UNTUK VERCEL (REAL-TIME SYNC)
-      // Sudah terpasang otomatis — langsung siap deploy ke Vercel!
-      // =====================================================================
-      vercelFirebaseConfig: {
-        apiKey: "AIzaSyBOmlT-rH710GNWxkcR4P0Lu3DCWykNn-k",
-        authDomain: "main-596ff.firebaseapp.com",
-        projectId: "main-596ff",
-        storageBucket: "main-596ff.firebasestorage.app",
-        messagingSenderId: "669892299",
-        appId: "1:669892299:web:f25292c6aed4745da0e54e",
-        measurementId: "G-FP61JLBEP0"
-      },
-
-      driver: {
-        name: 'David',
-        rating: '5.0 ★',
-        subtitle: 'Driver Eksklusif NYE • Armada Motor Pribadi',
-        // Opsional: isi nomor WA dia dengan format 628xxx (kosongkan jika ingin pilih kontak manual di WA)
-        whatsappNumber: '',
-        motorSpecs: [
-          'Helm wangi',
-          'Jaket cadangan aman',
-          'Bebas request lagu',
-          'Anti-macet malam tahun baru',
-        ],
-      },
-
-      countdownTargets: {
-        pickup: '2026-12-31T19:00:00+07:00',
-        fireworks: '2027-01-01T00:00:00+07:00',
-      },
-
-      driverStatuses: [
-        { badge: 'PERSIAPAN', message: 'Lagi siap-siap & panasin motor', progress: 0, activeDot: 0 },
-        { badge: 'OTW KOST', message: 'Udah OTW ke kost kamu', progress: 14, activeDot: 0 },
-        { badge: 'MACET DIKIT', message: 'Kena macet dikit, sabar ya', progress: 22, activeDot: 0 },
-        { badge: 'TIBA DI KOST', message: 'Udah di depan kost! Turun yuk', progress: 33, activeDot: 1 },
-        { badge: 'OTW JJ LAKE', message: 'OTW JJ Lake Cafe', progress: 50, activeDot: 1 },
-        { badge: 'DI JJ LAKE', message: 'Lagi santai di JJ Lake', progress: 66, activeDot: 2 },
-        { badge: 'FAIRWAY NINE', message: 'Mampir Fairway Nine', progress: 82, activeDot: 2 },
-        { badge: 'OTW SPAZIO', message: 'OTW Spazio (Fireworks 00.00!)', progress: 100, activeDot: 3 },
-      ],
-
-      rundown: [
-        {
-          id: 'stop-1',
-          time: '19:00',
-          title: 'Jemput di Kost',
-          note: 'Berangkat santai naik motor sebelum puncak macet.',
-          mapsUrl: 'https://maps.app.goo.gl/er8pf429ZYMc96UVA?g_st=ic',
-        },
-        {
-          id: 'stop-2',
-          time: '19:30 – 21:15',
-          title: 'JJ Lake Cafe',
-          note: 'Ngobrol santai, makan/minum, main kartu ngobrol.',
-          mapsUrl: 'https://maps.app.goo.gl/9FXJYXUYG96r8rzE9?g_st=ic',
-        },
-        {
-          id: 'stop-3',
-          time: '21:15 – 22:00',
-          title: 'Opsional: Fairway Nine Mall',
-          note: 'Jalan santai / window shopping kalau masih kepagian.',
-          mapsUrl: 'https://maps.app.goo.gl/canDQjFpsKrr7BAf7?g_st=ic',
-        },
-        {
-          id: 'stop-4',
-          time: '22:00 – 22:30',
-          title: 'Perjalanan ke Spazio Building',
-          note: 'Buffer macet & cari parkir motor yang aman.',
-          mapsUrl: null,
-        },
-        {
-          id: 'stop-5',
-          time: '22:30 – 00:15',
-          title: 'Spazio Building',
-          note: 'Nonton DJ, countdown, dan fireworks tepat pukul 00.00.',
-          mapsUrl: 'https://maps.app.goo.gl/2yz6zicWvTJHkoKs7?g_st=ic',
-        },
-        {
-          id: 'stop-6',
-          time: '00:15+',
-          title: 'Pulang ke Kost',
-          note: 'Hati-hati di jalan, angin malam dingin.',
-          mapsUrl: null,
-        },
-      ],
-
-      cardCategories: ['Semua', 'Santai & Receh', 'Refleksi 2026', 'Harapan 2027'],
-
-      conversationCards: [
-        { category: 'Santai & Receh', question: 'Makanan apa yang orang-orang puji banget tapi menurutmu biasa aja?' },
-        { category: 'Santai & Receh', question: 'Kalau dikasih libur 3 hari gratis besok, kamu mau kabur ke mana?' },
-        { category: 'Santai & Receh', question: 'Kebiasaan kecil apa yang diam-diam bikin mood kamu langsung naik?' },
-        { category: 'Santai & Receh', question: 'Tim kopi susu manis, kopi pahit, matcha, atau teh?' },
-        { category: 'Santai & Receh', question: 'Kalau hidupmu tahun ini dijadiin film, judulnya apa?' },
-        { category: 'Santai & Receh', question: 'Lebih milih bisa baca pikiran atau bisa pause waktu 10 menit sehari?' },
-        { category: 'Santai & Receh', question: 'Lagu apa yang paling enak didengerin pas naik motor malam-malam?' },
-        { category: 'Refleksi 2026', question: 'Hal paling nggak terduga tapi ternyata menyenangkan di 2026?' },
-        { category: 'Refleksi 2026', question: 'Momen paling capek di 2026 yang sekarang udah bisa kamu ketawain?' },
-        { category: 'Refleksi 2026', question: 'Satu lagu yang kalau diputar langsung ngingetin kamu sama tahun ini?' },
-        { category: 'Refleksi 2026', question: 'Pencapaian kecil di 2026 yang mungkin orang lain nggak sadar tapi kamu bangga?' },
-        { category: 'Refleksi 2026', question: 'Pelajaran paling berguna yang kamu dapet sepanjang 2026?' },
-        { category: 'Refleksi 2026', question: 'Kalau boleh ngasih rating buat tahun 2026 dari 1 sampai 10, berapa dan kenapa?' },
-        { category: 'Refleksi 2026', question: 'Satu kebiasaan baru di 2026 yang pengen tetap kamu pertahanin?' },
-        { category: 'Harapan 2027', question: 'Satu hal kecil yang pengen banget kesampaian di awal 2027?' },
-        { category: 'Harapan 2027', question: 'Tempat apa yang paling pengen kamu kunjungin di tahun 2027?' },
-        { category: 'Harapan 2027', question: 'Skill atau hobi random apa yang pengen kamu coba tahun depan?' },
-        { category: 'Harapan 2027', question: 'Kalau 2027 cuma boleh dirangkum dalam satu kata, kamu pilih kata apa?' },
-        { category: 'Harapan 2027', question: 'Hal apa yang pengen kamu kurangin di 2027 biar hidup lebih tenang?' },
-        { category: 'Harapan 2027', question: 'Di 2027 nanti, kamu lebih pengen banyak petualangan baru atau ritme yang stabil?' },
-        { category: 'Harapan 2027', question: 'Kira-kira apa hal paling seru yang bakal kita obrolin lagi setahun dari sekarang?' },
-      ],
+    /* 1. FIREBASE INIT (NON-BLOCKING AUTH + DIRECT DOCUMENT) */
+    const firebaseConfig = {
+      apiKey: "AIzaSyBOmlT-rH710GNWxkcR4P0Lu3DCWykNn-k",
+      authDomain: "main-596ff.firebaseapp.com",
+      projectId: "main-596ff",
+      storageBucket: "main-596ff.firebasestorage.app",
+      messagingSenderId: "669892299",
+      appId: "1:669892299:web:f25292c6aed4745da0e54e",
+      measurementId: "G-FP61JLBEP0"
     };
 
-    /* =====================================================================
-       APP STATE (IN-MEMORY + REAL-TIME FIRESTORE SYNC)
-       ===================================================================== */
-    let appState = {
-      statusIdx: 0,
-      statusUpdatedAt: 0,
-      driverPing: '',
-      driverPingAt: 0,
-      passengerReply: '',
-      passengerReplyAt: 0,
-      fairwayChoice: null,
-      checks: {},
-    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
 
-    let isDriverMode = new URLSearchParams(window.location.search).get('driver') === 'david';
-    let badgeTapCount = 0;
-    let badgeTapTimer = null;
-    let hasInitialSnapshot = false;
-    let lastNotifiedDriverEvent = 0;
-    let lastNotifiedPassengerEvent = 0;
+    // Run anonymous auth in background without blocking Firestore
+    signInAnonymously(auth).catch((e) => console.warn('Auth skipped:', e));
 
-    // Firebase references
-    let db = null;
-    let currentUser = null;
-    let tripDocRef = null;
+    // Single clean Firestore document
+    const trackerDocRef = doc(db, 'nye_tracker', 'david_2026');
 
-    /* =====================================================================
-       WEB AUDIO CHIME + BROWSER NOTIFICATIONS + FLOATING BANNER
-       ===================================================================== */
-    let audioCtx = null;
-    let notifHideTimer = null;
+    /* 2. CONSTANTS & DATA */
+    const STATUS_STAGES = [
+      { badge: 'PERSIAPAN', message: 'Lagi siap-siap & panasin motor', progress: 0, activeDot: 0 },
+      { badge: 'OTW JEMPUT', message: 'Udah di jalan menuju kost', progress: 12, activeDot: 0 },
+      { badge: 'MACET DIKIT', message: 'Kena macet dikit, sabar ya', progress: 22, activeDot: 0 },
+      { badge: 'SAMPAI KOST', message: 'Udah di depan kost! Siap berangkat', progress: 33, activeDot: 1 },
+      { badge: 'MENUJU JJ LAKE', message: 'OTW JJ Lake Cafe, pegangan ya', progress: 50, activeDot: 1 },
+      { badge: 'DI JJ LAKE', message: 'Lagi santai & ngobrol di JJ Lake', progress: 66, activeDot: 2 },
+      { badge: 'FAIRWAY NINE', message: 'Mampir jalan santai di Fairway Nine', progress: 82, activeDot: 2 },
+      { badge: 'SPAZIO 2027', message: 'Di Spazio! Siap nonton DJ & Fireworks 00.00', progress: 100, activeDot: 3 },
+    ];
 
-    function unlockAudio() {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-      } catch (e) {}
+    const CONVERSATION_CARDS = [
+      // Date Canceled (8)
+      { tag: 'Date Canceled', q: 'Hal paling sepele pas first date yang langsung bikin kamu mikir "oke, date canceled"?' },
+      { tag: 'Date Canceled', q: 'Bilang "udah OTW" padahal baru mau mandi — masih bisa dimaafin atau langsung date canceled?' },
+      { tag: 'Date Canceled', q: 'Kalau pasangan date-mu judes atau nggak bilang "makasih" ke pelayan kafe, auto date canceled?' },
+      { tag: 'Date Canceled', q: 'Sepanjang nongkrong malah sibuk bikin konten TikTok & IG Story terus, date canceled nggak?' },
+      { tag: 'Date Canceled', q: 'Lagi ngobrol enak tiba-tiba notif chat mantannya bunyi berkali-kali — lanjut ngobrol atau date canceled?' },
+      { tag: 'Date Canceled', q: 'Telat 1 jam tanpa kabar sama sekali, pas datang cuma bilang "macet" — date canceled atau kasih kesempatan?' },
+      { tag: 'Date Canceled', q: 'Split bill itu wajar, tapi kalau sampai ngitungin uang parkir Rp2.000 — date canceled?' },
+      { tag: 'Date Canceled', q: 'Baru ketemu pertama kali udah curhat panjang lebar soal mantan 40 menit penuh — date canceled?' },
+
+      // Ick & Flag (7)
+      { tag: 'Ick & Flag', q: 'Apa "beige flag" terbesar dari diri kamu sendiri yang baru kamu sadar belakangan ini?' },
+      { tag: 'Ick & Flag', q: 'Ick paling random atau nggak masuk akal yang pernah bikin kamu langsung ilfeel?' },
+      { tag: 'Ick & Flag', q: 'Jarang banget bales chat tapi aktif update IG Story — red flag atau biasa aja?' },
+      { tag: 'Ick & Flag', q: 'Lebih mending orang yang terlalu nonchalant (cuek) atau yang sedikit clingy?' },
+      { tag: 'Ick & Flag', q: 'Green flag kecil dari seseorang yang menurutmu jarang diperhatiin orang lain?' },
+      { tag: 'Ick & Flag', q: 'Menurutmu, masih berteman deket banget sama mantan itu red flag atau tanda udah dewasa?' },
+      { tag: 'Ick & Flag', q: 'Kalau seseorang lupa ulang tahun tapi selalu ada tiap kamu butuh, itu green flag atau red flag?' },
+
+      // Hot Takes (7)
+      { tag: 'Hot Takes', q: 'Unpopular opinion kamu tentang kafe-kafe estetik zaman sekarang?' },
+      { tag: 'Hot Takes', q: 'Situationship (HTS): buang-buang waktu atau kadang emang fase yang perlu dijalanin?' },
+      { tag: 'Hot Takes', q: 'Percaya sama kalimat "right person, wrong time" atau itu cuma alasan doang?' },
+      { tag: 'Hot Takes', q: 'Tim soft launch (foto tangan/kopi doang), hard launch, atau private relationship sekalian?' },
+      { tag: 'Hot Takes', q: 'Batas wajar bales chat orang yang lagi deket itu berapa jam menurutmu?' },
+      { tag: 'Hot Takes', q: 'Tren tahun 2026 apa yang menurutmu wajib banget ditinggal dan jangan dibawa ke 2027?' },
+      { tag: 'Hot Takes', q: 'Lebih penting punya chemistry yang langsung klik atau rasa nyaman yang tumbuh pelan-pelan?' },
+
+      // Deep Talk (7)
+      { tag: 'Deep Talk', q: 'Plot twist paling nggak ketebak yang terjadi di hidup kamu sepanjang 2026?' },
+      { tag: 'Deep Talk', q: 'Kalau versi diri kamu awal 2026 ketemu kamu yang sekarang, kira-kira dia bakal kaget soal apa?' },
+      { tag: 'Deep Talk', q: 'Hal kecil apa di 2026 yang paling kamu syukuri tapi jarang kamu ceritain ke orang lain?' },
+      { tag: 'Deep Talk', q: 'Kalau tahun 2027 nanti dikasih judul "era", kamu pengen namain era apa?' },
+      { tag: 'Deep Talk', q: 'Satu kebiasaan atau overthinking yang pengen banget kamu tinggalin sebelum jam 00.00 nanti?' },
+      { tag: 'Deep Talk', q: 'Momen paling tenang yang pernah kamu rasain sepanjang tahun ini?' },
+      { tag: 'Deep Talk', q: 'Kira-kira apa hal seru yang bakal kita ketawain lagi pas udah akhir 2027 nanti?' },
+
+      // Random (7)
+      { tag: 'Random', q: 'Dari skala 1 sampai 10, seberapa "delulu" kamu kalau lagi suka sama sesuatu atau seseorang?' },
+      { tag: 'Random', q: 'Lagu apa yang paling bikin kamu ngerasa jadi "main character" pas naik motor malam-malam?' },
+      { tag: 'Random', q: 'Jujur, kesan pertama kamu sebelum jalan malam ini vs sekarang beda nggak?' },
+      { tag: 'Random', q: 'Tim foto 50 jepretan baru nemu 1 yang oke, atau sekali jepret langsung gas?' },
+      { tag: 'Random', q: 'Menu wajib yang hampir selalu kamu pesan tiap mampir ke kafe?' },
+      { tag: 'Random', q: 'Kalau besok pagi dikasih tiket pesawat gratis ke mana aja buat 3 hari, kamu mau kabur ke mana?' },
+      { tag: 'Random', q: 'Makanan yang orang-orang puji banget enak, tapi menurutmu biasa aja?' },
+    ];
+// ... existing code ... -->
+    /* 10. KARTU NGOBROL & LEMPAR KOIN */
+    let currentCategory = 'Semua';
+    let cardDeck = [...CONVERSATION_CARDS].sort(() => Math.random() - 0.5);
+    let cardIdx = 0;
+
+    function buildDeck(category) {
+      const pool = category === 'Semua'
+        ? CONVERSATION_CARDS
+        : CONVERSATION_CARDS.filter((c) => c.tag === category);
+      return [...pool].sort(() => Math.random() - 0.5);
     }
 
-    function playOjolChime() {
-      try {
-        unlockAudio();
-        if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        // Gentle two-note warm chime (E5 -> A5)
-        [659.25, 880].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.13);
-          gain.gain.setValueAtTime(0.001, now + i * 0.13);
-          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.13 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.35);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.13);
-          osc.stop(now + i * 0.13 + 0.38);
-        });
-      } catch (e) {}
-    }
+    function filterCards(category) {
+      currentCategory = category;
+      cardDeck = buildDeck(category);
+      cardIdx = 0;
 
-    function formatClock(ts) {
-      if (!ts) return 'Baru saja';
-      const d = new Date(ts);
-      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    }
-
-    function showOjolNotification(sender, message, ts) {
-      document.getElementById('notif-sender').textContent = sender;
-      document.getElementById('notif-body').textContent = message;
-      document.getElementById('notif-time').textContent = formatClock(ts);
-
-      const banner = document.getElementById('ojol-notif-banner');
-      banner.classList.add('show');
-      clearTimeout(notifHideTimer);
-      notifHideTimer = setTimeout(() => banner.classList.remove('show'), 5200);
-
-      playOjolChime();
-      if (navigator.vibrate) {
-        try { navigator.vibrate([110, 60, 110]); } catch (e) {}
-      }
-
-      // Browser Notification API (useful if user switched tabs)
-      if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
-        try {
-          new Notification(sender, { body: message });
-        } catch (e) {}
-      }
-    }
-
-    function hideNotifBanner() {
-      document.getElementById('ojol-notif-banner').classList.remove('show');
-    }
-
-    async function enableNotifications() {
-      unlockAudio();
-      playOjolChime();
-      const label = document.getElementById('notif-bell-label');
-
-      if (!('Notification' in window)) {
-        label.textContent = 'Suara Aktif';
-        showOjolNotification('Notifikasi Aktif', 'Bunyi & banner notifikasi sudah siap!', Date.now());
-        return;
-      }
-
-      try {
-        const perm = await Notification.requestPermission();
-        if (perm === 'granted') {
-          label.textContent = 'Notif Aktif ✓';
-          showOjolNotification('Notifikasi Aktif', 'Kamu bakal langsung dapat kabar dari David!', Date.now());
-        } else {
-          label.textContent = 'Banner Aktif';
-          showOjolNotification('Banner Aktif', 'Notifikasi akan muncul di bagian atas layar ini.', Date.now());
-        }
-      } catch (e) {
-        label.textContent = 'Suara Aktif';
-      }
-    }
-
-    /* =====================================================================
-       FIREBASE REAL-TIME SYNC (WITH DEMO FALLBACK)
-       ===================================================================== */
-    async function initFirebaseSync() {
-      const rawEnvConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
-      const firebaseConfig = rawEnvConfig ? JSON.parse(rawEnvConfig) : CONFIG.vercelFirebaseConfig;
-      const appId = typeof __app_id !== 'undefined' ? __app_id : 'nye-2026-david';
-
-      if (!firebaseConfig) {
-        return;
-      }
-
-      try {
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        db = getFirestore(app);
-
-        // RULE 3: Auth before any Firestore operation
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        currentUser = auth.currentUser;
-        if (!currentUser) return;
-
-        // RULE 1: Strict public path
-        tripDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'nye_trip', 'live_state');
-
-        onSnapshot(
-          tripDocRef,
-          (snap) => {
-            if (snap.exists()) {
-              const incoming = snap.data();
-              applyIncomingState(incoming);
-            }
-            hasInitialSnapshot = true;
-          },
-          (err) => {
-            console.error('Firestore listen error:', err);
-          }
-        );
-      } catch (err) {
-        console.error('Firebase init error:', err);
-      }
-    }
-
-    function applyIncomingState(incoming) {
-      const prevStatusAt = appState.statusUpdatedAt || 0;
-      const prevPingAt = appState.driverPingAt || 0;
-      const prevReplyAt = appState.passengerReplyAt || 0;
-
-      appState = {
-        ...appState,
-        ...incoming,
-        checks: incoming.checks || appState.checks || {},
-      };
-
-      renderAll();
-
-      if (!hasInitialSnapshot) {
-        lastNotifiedDriverEvent = Math.max(appState.statusUpdatedAt || 0, appState.driverPingAt || 0);
-        lastNotifiedPassengerEvent = appState.passengerReplyAt || 0;
-        return;
-      }
-
-      // Customer side: notify when David updates status or sends a ping
-      if (!isDriverMode) {
-        if (appState.driverPingAt > prevPingAt && appState.driverPingAt > lastNotifiedDriverEvent && appState.driverPing) {
-          lastNotifiedDriverEvent = appState.driverPingAt;
-          showOjolNotification('David (Driver)', appState.driverPing, appState.driverPingAt);
-        } else if (appState.statusUpdatedAt > prevStatusAt && appState.statusUpdatedAt > lastNotifiedDriverEvent) {
-          lastNotifiedDriverEvent = appState.statusUpdatedAt;
-          const st = CONFIG.driverStatuses[appState.statusIdx] || CONFIG.driverStatuses[0];
-          showOjolNotification('David (Driver)', st.message, appState.statusUpdatedAt);
-        }
-      } else {
-        // Driver side: notify when Passenger sends a quick reply
-        if (appState.passengerReplyAt > prevReplyAt && appState.passengerReplyAt > lastNotifiedPassengerEvent && appState.passengerReply) {
-          lastNotifiedPassengerEvent = appState.passengerReplyAt;
-          showOjolNotification('Penumpang', appState.passengerReply, appState.passengerReplyAt);
-        }
-      }
-    }
-
-    async function persistState(partialUpdate) {
-      appState = { ...appState, ...partialUpdate };
-      renderAll();
-
-      if (tripDocRef && currentUser) {
-        try {
-          await setDoc(tripDocRef, partialUpdate, { merge: true });
-        } catch (err) {
-          console.error('Failed to sync state:', err);
-        }
-      }
-    }
-
-    /* =====================================================================
-       DRIVER MODE TOGGLE (?driver=david OR TAP BADGE 5X)
-       ===================================================================== */
-    function handleDriverBadgeTap() {
-      badgeTapCount++;
-      clearTimeout(badgeTapTimer);
-      badgeTapTimer = setTimeout(() => { badgeTapCount = 0; }, 1800);
-
-      if (badgeTapCount >= 5) {
-        badgeTapCount = 0;
-        toggleDriverMode(!isDriverMode);
-      }
-    }
-
-    function toggleDriverMode(enable) {
-      isDriverMode = enable;
-      renderModeUI();
-      showOjolNotification(
-        isDriverMode ? 'Mode Driver Aktif' : 'Mode Penumpang',
-        isDriverMode ? 'Kamu sekarang bisa update status & kirim ping ke HP dia.' : 'Kembali ke tampilan penumpang.',
-        Date.now()
-      );
-    }
-
-    function renderModeUI() {
-      document.getElementById('driver-control-panel').classList.toggle('hidden', !isDriverMode);
-      document.getElementById('driver-mode-pill').classList.toggle('hidden', !isDriverMode);
-      document.getElementById('customer-reply-card').classList.toggle('hidden', isDriverMode);
-    }
-
-    /* =====================================================================
-       DRIVER & PASSENGER ACTIONS
-       ===================================================================== */
-    function selectDriverStatus(idx) {
-      const now = Date.now();
-      persistState({ statusIdx: idx, statusUpdatedAt: now });
-      if (!tripDocRef) {
-        // Demo preview feedback
-        const st = CONFIG.driverStatuses[idx];
-        showOjolNotification('Preview Notif (David)', st.message, now);
-      }
-    }
-
-    function sendDriverPing(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      const now = Date.now();
-      persistState({ driverPing: clean, driverPingAt: now });
-      showOjolNotification('Terkirim ke Penumpang', clean, now);
-    }
-
-    function handleCustomPingSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('custom-ping-input');
-      if (!input.value.trim()) return;
-      sendDriverPing(input.value);
-      input.value = '';
-    }
-
-    function sendWhatsAppPing() {
-      const st = CONFIG.driverStatuses[appState.statusIdx] || CONFIG.driverStatuses[0];
-      const customText = document.getElementById('custom-ping-input')?.value.trim();
-      const msgBody = customText || st.message;
-      const fullText = `[Update Driver David] ${msgBody}`;
-      const cleanPhone = (CONFIG.driver.whatsappNumber || '').replace(/[^0-9]/g, '');
-      const waUrl = cleanPhone
-        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(fullText)}`
-        : `https://wa.me/?text=${encodeURIComponent(fullText)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    function sendPassengerReply(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      const now = Date.now();
-      persistState({ passengerReply: clean, passengerReplyAt: now });
-      const fb = document.getElementById('passenger-reply-feedback');
-      fb.textContent = 'Terkirim ke David: "' + clean + '" (' + formatClock(now) + ')';
-      fb.classList.remove('hidden');
-      playOjolChime();
-    }
-
-    function handleCustomReplySubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('passenger-reply-input');
-      if (!input.value.trim()) return;
-      sendPassengerReply(input.value);
-      input.value = '';
-    }
-
-    function setFairwayChoice(val) {
-      persistState({ fairwayChoice: val });
-    }
-
-    function toggleRundown(id) {
-      const nextChecks = { ...(appState.checks || {}), [id]: !appState.checks?.[id] };
-      persistState({ checks: nextChecks });
-    }
-
-    /* =====================================================================
-       DUAL COUNTDOWN (19:00 PICKUP & 23:00 FIREWORKS)
-       ===================================================================== */
-    function formatDiff(targetIso) {
-      const diff = new Date(targetIso) - new Date();
-      if (diff <= 0) return 'Waktunya!';
-      const totalSeconds = Math.floor(diff / 1000);
-      const hours = Math.floor(totalSeconds / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-      return (
-        String(hours).padStart(2, '0') + 'j ' +
-        String(minutes).padStart(2, '0') + 'm ' +
-        String(seconds).padStart(2, '0') + 'd'
-      );
-    }
-
-    function updateCountdown() {
-      document.getElementById('countdown-pickup').textContent = formatDiff(CONFIG.countdownTargets.pickup);
-      document.getElementById('countdown-fireworks').textContent = formatDiff(CONFIG.countdownTargets.fireworks);
-    }
-
-    /* =====================================================================
-       TAB NAVIGATION
-       ===================================================================== */
-    function switchTab(tabName) {
-      const tabs = ['tracker', 'route', 'cards'];
-      tabs.forEach((name) => {
-        const panel = document.getElementById('panel-' + name);
-        const btn = document.getElementById('tab-btn-' + name);
-        const isActive = name === tabName;
-
-        panel.classList.toggle('hidden', !isActive);
-        btn.setAttribute('aria-selected', String(isActive));
-
-        if (isActive) {
-          btn.classList.add('bg-ink', 'text-paper');
-          btn.classList.remove('bg-white', 'text-ink');
-        } else {
-          btn.classList.add('bg-white', 'text-ink');
-          btn.classList.remove('bg-ink', 'text-paper');
-        }
-      });
-    }
-
-    /* =====================================================================
-       RENDER FUNCTIONS
-       ===================================================================== */
-    function initDriverProfile() {
-      document.getElementById('driver-name').textContent = CONFIG.driver.name;
-      document.getElementById('driver-rating').textContent = CONFIG.driver.rating;
-      document.getElementById('driver-subtitle').textContent = CONFIG.driver.subtitle;
-
-      const specsEl = document.getElementById('motor-specs');
-      specsEl.innerHTML = '';
-      CONFIG.driver.motorSpecs.forEach((spec) => {
-        const tag = document.createElement('span');
-        tag.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-paper border border-ink/30 text-ink';
-        tag.textContent = spec;
-        specsEl.appendChild(tag);
-      });
-    }
-
-    function renderDriverStatus() {
-      const idx = appState.statusIdx || 0;
-      const status = CONFIG.driverStatuses[idx] || CONFIG.driverStatuses[0];
-
-      document.getElementById('status-badge-text').textContent = status.badge;
-      document.getElementById('status-message').textContent = status.message;
-      document.getElementById('stage-counter').textContent =
-        String(idx + 1).padStart(2, '0') + '/' + String(CONFIG.driverStatuses.length).padStart(2, '0');
-
-      document.getElementById('route-fill').style.width = status.progress + '%';
-      document.getElementById('motor-marker').style.left = status.progress + '%';
-
-      document.querySelectorAll('.stop-dot').forEach((dot, dotIdx) => {
-        dot.classList.toggle('bg-sage', dotIdx <= status.activeDot);
-        dot.classList.toggle('bg-white', dotIdx > status.activeDot);
-      });
-
-      // Latest Driver Ping Box
-      const pingBox = document.getElementById('driver-ping-box');
-      if (appState.driverPing) {
-        document.getElementById('driver-ping-text').textContent = appState.driverPing;
-        document.getElementById('driver-ping-time').textContent = formatClock(appState.driverPingAt);
-        pingBox.classList.remove('hidden');
-      } else {
-        pingBox.classList.add('hidden');
-      }
-
-      // Driver Inbox (Passenger's latest reply)
-      const inboxBox = document.getElementById('driver-inbox-box');
-      if (appState.passengerReply) {
-        document.getElementById('driver-inbox-text').textContent = appState.passengerReply;
-        document.getElementById('driver-inbox-time').textContent = formatClock(appState.passengerReplyAt);
-        inboxBox.classList.remove('hidden');
-      } else {
-        inboxBox.classList.add('hidden');
-      }
-
-      // Driver Control Panel Preset Buttons
-      const btnWrap = document.getElementById('driver-status-buttons');
-      btnWrap.innerHTML = '';
-      CONFIG.driverStatuses.forEach((item, i) => {
-        const isActive = i === idx;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => selectDriverStatus(i);
-        btn.className =
-          'text-left px-3 py-2 rounded-lg border text-[12px] transition-colors flex items-center justify-between gap-2 ' +
-          (isActive
-            ? 'bg-sage text-paper border-ink font-semibold'
-            : 'bg-white text-ink border-ink/30 hover:border-ink');
-        btn.innerHTML = `<span>${i + 1}. ${item.message}</span>${isActive ? '<span class="font-mono text-[10px]">AKTIF</span>' : ''}`;
-        btnWrap.appendChild(btn);
-      });
-    }
-
-    function renderFairwayChoice() {
-      const fairway = appState.fairwayChoice;
-      document.querySelectorAll('.fairway-pill').forEach((btn) => {
-        const active = btn.dataset.fairway === fairway;
-        btn.classList.toggle('bg-sage', active);
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        const active = btn.dataset.cat === category;
+        btn.classList.toggle('bg-ink', active);
         btn.classList.toggle('text-paper', active);
         btn.classList.toggle('bg-white', !active);
         btn.classList.toggle('text-ink', !active);
       });
 
-      const fairwayNote = document.getElementById('fairway-note');
-      if (fairway === 'gas') {
-        fairwayNote.textContent = 'Sip! Nanti mampir jalan santai bentar di Fairway Nine.';
-        fairwayNote.classList.remove('hidden');
-      } else if (fairway === 'skip') {
-        fairwayNote.textContent = 'Oke, langsung meluncur ke Spazio biar dapet parkir enak.';
-        fairwayNote.classList.remove('hidden');
-      } else {
-        fairwayNote.classList.add('hidden');
-      }
+      renderCard(true);
     }
 
-    function renderRundown() {
-      const checks = appState.checks || {};
-      const container = document.getElementById('rundown-list');
-      container.innerHTML = '';
-
-      let doneCount = 0;
-
-      CONFIG.rundown.forEach((item) => {
-        const isDone = Boolean(checks[item.id]);
-        if (isDone) doneCount++;
-
-        const mapsBtn = item.mapsUrl
-          ? `<a href="${item.mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-ink bg-butter border border-ink rounded-md px-2 py-0.5 hover:bg-paper transition-colors shrink-0"><span>Buka di Maps</span><span aria-hidden="true">↗</span></a>`
-          : `<span class="font-mono text-[10px] text-muted">Di perjalanan</span>`;
-
-        const card = document.createElement('div');
-        card.className =
-          'p-3.5 rounded-xl border transition-colors ' +
-          (isDone
-            ? 'bg-paper/75 border-ink/25'
-            : 'bg-white border-ink shadow-[2px_2px_0px_#1E1E1C]');
-
-        card.innerHTML = `
-          <div class="flex items-start gap-3">
-            <input
-              type="checkbox"
-              class="zine-check mt-0.5"
-              ${isDone ? 'checked' : ''}
-              onchange="toggleRundown('${item.id}')"
-              aria-label="Tandai ${item.title} selesai"
-            />
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold text-terracotta">${item.time}</span>
-                ${mapsBtn}
-              </div>
-              <h3 class="text-[14px] font-bold text-ink mt-1 ${isDone ? 'line-through opacity-55' : ''}">
-                ${item.title}
-              </h3>
-              <p class="text-[12px] text-muted mt-0.5 ${isDone ? 'line-through opacity-55' : ''}">
-                ${item.note}
-              </p>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-
-      document.getElementById('done-counter').textContent =
-        doneCount + '/' + CONFIG.rundown.length + ' selesai';
-    }
-
-    function renderAll() {
-      renderDriverStatus();
-      renderFairwayChoice();
-      renderRundown();
-    }
-
-    /* =====================================================================
-       TAB 3: KARTU NGOBROL & LEMPAR KOIN
-       ===================================================================== */
-    let activeCategory = 'Semua';
-    let deckQueue = [];
-    let deckPointer = 0;
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function buildDeckForCategory(category) {
-      const filtered =
-        category === 'Semua'
-          ? CONFIG.conversationCards
-          : CONFIG.conversationCards.filter((c) => c.category === category);
-      deckQueue = shuffleArray(filtered);
-      deckPointer = 0;
-    }
-
-    function renderCategoryPills() {
-      const wrap = document.getElementById('card-filter-group');
-      wrap.innerHTML = '';
-      CONFIG.cardCategories.forEach((cat) => {
-        const isActive = cat === activeCategory;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => {
-          activeCategory = cat;
-          buildDeckForCategory(cat);
-          renderCategoryPills();
-          renderCurrentCard(true);
-        };
-        btn.className =
-          'text-[11.5px] font-semibold px-3 py-1.5 rounded-full border border-ink transition-colors ' +
-          (isActive ? 'bg-ink text-paper' : 'bg-white text-ink hover:bg-butter/50');
-        btn.textContent = cat;
-        wrap.appendChild(btn);
-      });
-    }
-
-    function drawNextCard() {
-      if (!deckQueue.length) return;
-      deckPointer++;
-      if (deckPointer >= deckQueue.length) {
-        buildDeckForCategory(activeCategory);
-      }
-      renderCurrentCard(true);
-    }
-
-    function renderCurrentCard(animate) {
-      const card = deckQueue[deckPointer];
-      if (!card) return;
-
-      document.getElementById('card-category-badge').textContent = card.category;
-      document.getElementById('card-question').textContent = card.question;
+    function renderCard(animate) {
+      const c = cardDeck[cardIdx];
+      if (!c) return;
+      document.getElementById('card-tag').textContent = c.tag;
+      document.getElementById('card-question').textContent = c.q;
       document.getElementById('card-counter').textContent =
-        String(deckPointer + 1).padStart(2, '0') + ' / ' + String(deckQueue.length).padStart(2, '0');
-
-      const remaining = deckQueue.length - (deckPointer + 1);
-      document.getElementById('card-deck-hint').textContent =
-        remaining === 0
-          ? 'Kartu terakhir — ketuk untuk acak ulang'
-          : 'Ketuk kartu untuk ganti acak';
-
+        String(cardIdx + 1).padStart(2, '0') + ' / ' + String(cardDeck.length).padStart(2, '0');
       if (animate) {
         const el = document.getElementById('active-card');
         el.classList.remove('card-deal-anim');
@@ -1441,67 +855,31 @@
       }
     }
 
-    let isFlipping = false;
-    function flipCoin() {
-      if (isFlipping) return;
-      isFlipping = true;
-
-      const optA = document.getElementById('coin-opt-a').value.trim() || 'Sisi A';
-      const optB = document.getElementById('coin-opt-b').value.trim() || 'Sisi B';
-
-      const disc = document.getElementById('coin-disc');
-      const face = document.getElementById('coin-face');
-      const resultText = document.getElementById('coin-result-text');
-
-      disc.classList.remove('coin-spinning');
-      void disc.offsetWidth;
-      disc.classList.add('coin-spinning');
-      face.textContent = '...';
-      resultText.textContent = 'Lagi muter di udara...';
-
-      setTimeout(() => {
-        const isA = Math.random() < 0.5;
-        face.textContent = isA ? 'A' : 'B';
-        resultText.textContent = 'Hasilnya: ' + (isA ? optA : optB);
-        isFlipping = false;
-      }, 640);
+    function drawNextCard() {
+      cardIdx++;
+      if (cardIdx >= cardDeck.length) {
+        cardDeck = buildDeck(currentCategory);
+        cardIdx = 0;
+      }
+      renderCard(true);
     }
 
-    /* =====================================================================
-       EXPOSE HANDLERS TO WINDOW (REQUIRED FOR MODULE SCRIPT)
-       ===================================================================== */
-    window.switchTab = switchTab;
-    window.enableNotifications = enableNotifications;
-    window.hideNotifBanner = hideNotifBanner;
-    window.handleDriverBadgeTap = handleDriverBadgeTap;
-    window.toggleDriverMode = toggleDriverMode;
-    window.sendDriverPing = sendDriverPing;
-    window.handleCustomPingSubmit = handleCustomPingSubmit;
-    window.sendWhatsAppPing = sendWhatsAppPing;
-    window.sendPassengerReply = sendPassengerReply;
-    window.handleCustomReplySubmit = handleCustomReplySubmit;
-    window.setFairwayChoice = setFairwayChoice;
-    window.toggleRundown = toggleRundown;
+    function drawRandomCard() {
+      if (cardDeck.length <= 1) {
+        renderCard(true);
+        return;
+      }
+      let nextIdx = cardIdx;
+      while (nextIdx === cardIdx) {
+        nextIdx = Math.floor(Math.random() * cardDeck.length);
+      }
+      cardIdx = nextIdx;
+      renderCard(true);
+    }
+// ... existing code ... -->
+    window.voteFairway = voteFairway;
+    window.filterCards = filterCards;
     window.drawNextCard = drawNextCard;
+    window.drawRandomCard = drawRandomCard;
     window.flipCoin = flipCoin;
-
-    /* =====================================================================
-       INITIALIZATION
-       ===================================================================== */
-    window.addEventListener('DOMContentLoaded', () => {
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      initDriverProfile();
-      renderModeUI();
-      renderAll();
-
-      buildDeckForCategory(activeCategory);
-      renderCategoryPills();
-      renderCurrentCard(false);
-
-      initFirebaseSync();
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
