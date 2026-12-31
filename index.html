@@ -889,7 +889,8 @@
     // STATE & ROLE
     // =========================================================
     const urlParams = new URLSearchParams(window.location.search);
-    let isDriver = urlParams.get("driver") === "david";
+    if (urlParams.get("driver") === "david") localStorage.setItem("nye_is_driver", "1");
+    let isDriver = localStorage.getItem("nye_is_driver") === "1";
     let currentState = {
       stage: 0,
       fairway: "",
@@ -950,6 +951,7 @@
       if (avatarTaps >= 5) {
         avatarTaps = 0;
         isDriver = !isDriver;
+        localStorage.setItem("nye_is_driver", isDriver ? "1" : "0");
         updateDriverPanelVisibility();
         showToast("Mode Diubah", isDriver ? "Masuk ke Mode Driver (David)" : "Kembali ke Mode Penumpang");
       }
@@ -1250,6 +1252,18 @@
     }
 
     const notifBtn = document.getElementById("btn-enable-notif");
+    if ("Notification" in window && Notification.permission === "granted" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistration().then(async (reg) => {
+        if (reg) {
+          const sub = await reg.pushManager.getSubscription();
+          if (sub) {
+            notifBtn.textContent = "🔔 Notif Aktif";
+            notifBtn.classList.add("active");
+          }
+        }
+      }).catch(() => {});
+    }
+
     notifBtn.addEventListener("click", async () => {
       playChime();
 
