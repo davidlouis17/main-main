@@ -1264,7 +1264,7 @@
         return;
       }
 
-      if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY === "BGMbGc3hxpkzIdTt6ot_-a6P2F3W-BmbSF8INCbQbvayjtBK8-DOPKuzvXdN-eKsMzAOItBz3b9v9Djr24wDe7I") {
+      if (!VAPID_PUBLIC_KEY) {
         notifBtn.textContent = "🔔 Suara Aktif";
         notifBtn.classList.add("active");
         showToast("VAPID Belum Diisi", "Suara aktif, tapi VAPID_PUBLIC_KEY di index.html belum diisi untuk notif layar mati.");
