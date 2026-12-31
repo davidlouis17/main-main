@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <!-- iOS PWA Meta Tags -->
+
+  <!-- PWA & iOS Meta Tags -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#F5F1E8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="NYE 2026" />
-  <meta name="theme-color" content="#F4EFE6" />
+  <meta name="apple-mobile-web-app-title" content="David OTW" />
+
   <title>Malam Tahun Baru 2026 — David</title>
 
-  <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans (Clean UI), JetBrains Mono -->
+  <!-- Google Fonts: Newsreader (Serif), Plus Jakarta Sans (Sans), JetBrains Mono (Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600;1,6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,18 +25,18 @@
       theme: {
         extend: {
           colors: {
-            paper: '#F4EFE6',
+            paper: '#F5F1E8',
             card: '#FCFBF7',
-            ink: '#1D1D1B',
+            ink: '#1F1F1D',
             muted: '#666158',
-            sage: '#2D6A4F',
-            sageSoft: '#E6F0EB',
+            sage: '#3B6E52',
+            sageSoft: '#E6F0EA',
             brick: '#C84B31',
             butter: '#F3E3A7',
           },
           fontFamily: {
             serif: ['"Newsreader"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
         },
@@ -43,51 +46,51 @@
 
   <style>
     body {
-      background-color: #E7E0D3;
-      color: #1D1D1B;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #E7E1D4;
+      color: #1F1F1D;
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Warm indie-editorial zine paper texture */
+    /* Tactile zine/notebook paper texture */
     .paper-sheet {
-      background-color: #F4EFE6;
-      background-image: radial-gradient(rgba(29, 29, 27, 0.055) 1px, transparent 1px);
+      background-color: #F5F1E8;
+      background-image: radial-gradient(rgba(31, 31, 29, 0.05) 1px, transparent 1px);
       background-size: 16px 16px;
     }
 
-    /* Tactile zine card & button borders */
+    /* Hard offset zine cards & buttons */
     .zine-card {
       background-color: #FCFBF7;
-      border: 1.5px solid #1D1D1B;
+      border: 1.5px solid #1F1F1D;
       border-radius: 14px;
-      box-shadow: 3px 3px 0px #1D1D1B;
+      box-shadow: 2px 2px 0px #1F1F1D;
     }
 
     .zine-card-paper {
-      background-color: #F4EFE6;
-      border: 1.5px solid #1D1D1B;
+      background-color: #F5F1E8;
+      border: 1.5px solid #1F1F1D;
       border-radius: 14px;
-      box-shadow: 3px 3px 0px #1D1D1B;
+      box-shadow: 2px 2px 0px #1F1F1D;
     }
 
     .zine-btn {
-      border: 1.5px solid #1D1D1B;
+      border: 1.5px solid #1F1F1D;
       border-radius: 10px;
-      box-shadow: 2px 2px 0px #1D1D1B;
+      box-shadow: 2px 2px 0px #1F1F1D;
       transition: transform 80ms ease, box-shadow 80ms ease, background-color 140ms ease;
       cursor: pointer;
     }
 
     .zine-btn:active {
       transform: translate(2px, 2px);
-      box-shadow: 0px 0px 0px #1D1D1B;
+      box-shadow: 0px 0px 0px #1F1F1D;
     }
 
-    /* Floating notification banner */
+    /* Floating top notification banner */
     #notif-banner {
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
-      transform: translate(-50%, -150%);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      transform: translate(-50%, -160%);
       opacity: 0;
       pointer-events: none;
     }
@@ -97,7 +100,7 @@
       pointer-events: auto;
     }
 
-    /* Smooth motorbike movement */
+    /* Smooth motorcycle movement */
     .motor-marker {
       transition: left 480ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -129,7 +132,7 @@
     id="notif-banner"
     role="status"
     aria-live="polite"
-    class="fixed top-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[406px] bg-card border-[1.5px] border-ink rounded-2xl p-3.5 shadow-[4px_4px_0px_#1D1D1B] cursor-pointer"
+    class="fixed top-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[416px] bg-card border-[1.5px] border-ink rounded-2xl p-3.5 shadow-[3px_3px_0px_#1F1F1D] cursor-pointer"
   >
     <div class="flex items-start gap-3">
       <div class="w-10 h-10 rounded-xl bg-sage text-card border-[1.5px] border-ink flex items-center justify-center shrink-0">
@@ -154,11 +157,11 @@
   </div>
 
   <!-- ================= MAIN MOBILE-FIRST SHEET ================= -->
-  <main class="paper-sheet w-full max-w-[430px] min-h-screen sm:min-h-0 sm:rounded-[20px] sm:border-[1.5px] sm:border-ink sm:shadow-[4px_4px_0px_#1D1D1B] flex flex-col overflow-hidden">
+  <main class="paper-sheet w-full max-w-[440px] min-h-screen sm:min-h-0 sm:rounded-[20px] sm:border-[1.5px] sm:border-ink sm:shadow-[3px_3px_0px_#1F1F1D] flex flex-col overflow-hidden">
 
     <!-- FIREBASE PERMISSION WARNING BAR -->
     <div id="firebase-error-bar" class="hidden bg-brick text-card px-4 py-2.5 text-[12px] font-semibold border-b-[1.5px] border-ink leading-snug">
-      Sinkronisasi Firebase terkendala (Permission Denied). Buka Firebase Console &rarr; Firestore &rarr; Rules, lalu ubah menjadi <code class="font-mono bg-ink/20 px-1 rounded">allow read, write: if true;</code>.
+      Firestore Permission Denied. Buka Firebase Console &rarr; Firestore &rarr; Rules, lalu ubah menjadi <code class="font-mono bg-ink/20 px-1 rounded">allow read, write: if true;</code>.
     </div>
 
     <!-- ================= HEADER ================= -->
@@ -171,7 +174,7 @@
         <button
           id="btn-enable-notif"
           type="button"
-          class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-card border-[1.5px] border-ink text-ink shadow-[2px_2px_0px_#1D1D1B] active:translate-y-0.5 transition-all cursor-pointer"
+          class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-card border-[1.5px] border-ink text-ink shadow-[2px_2px_0px_#1F1F1D] active:translate-y-0.5 transition-all cursor-pointer"
         >
           <svg class="w-3.5 h-3.5 text-brick shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -192,14 +195,29 @@
 
       <!-- Dual Live Countdown -->
       <div class="mt-3.5 grid grid-cols-2 gap-2.5">
-        <div class="bg-card border-[1.5px] border-ink rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1D1D1B]">
+        <div class="bg-card border-[1.5px] border-ink rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1F1F1D]">
           <span class="block text-[10px] font-mono font-bold uppercase text-muted">JEMPUT 19.00</span>
           <span id="countdown-pickup" class="font-mono text-[13px] font-bold text-ink">--j --m --d</span>
         </div>
-        <div class="bg-card border-[1.5px] border-ink rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1D1D1B]">
+        <div class="bg-card border-[1.5px] border-ink rounded-xl px-3 py-2 shadow-[2px_2px_0px_#1F1F1D]">
           <span class="block text-[10px] font-mono font-bold uppercase text-brick">FIREWORKS 00.00</span>
           <span id="countdown-fireworks" class="font-mono text-[13px] font-bold text-ink">--j --m --d</span>
         </div>
+      </div>
+
+      <!-- Dismissible iOS Standalone Tip Banner (Hidden by default) -->
+      <div id="ios-tip-banner" class="hidden mt-3 bg-butter/80 border-[1.5px] border-ink rounded-xl p-3 flex items-start justify-between gap-2.5 shadow-[2px_2px_0px_#1F1F1D]">
+        <p class="text-[11.5px] font-medium text-ink leading-snug">
+          Khusus iPhone: tap ikon <strong>Share &rarr; Add to Home Screen</strong> dulu, lalu buka dari layar utama biar notif masuk saat HP mati.
+        </p>
+        <button
+          id="btn-dismiss-ios-tip"
+          type="button"
+          aria-label="Tutup panduan iPhone"
+          class="font-mono text-[12px] font-bold text-ink px-1.5 py-0.5 rounded hover:bg-ink/10 shrink-0 cursor-pointer"
+        >
+          ✕
+        </button>
       </div>
 
       <!-- 3 Navigation Tabs -->
@@ -257,28 +275,36 @@
     <!-- ================= TAB 1: DRIVER TRACKER ================= -->
     <section id="panel-tracker" class="px-5 py-5 space-y-4 flex-1">
 
-      <!-- DRIVER CONTROL PANEL (ONLY VISIBLE IN DRIVER MODE) -->
+      <!-- DRIVER MODE PANEL (ONLY VISIBLE IN DRIVER MODE) -->
       <article id="driver-control-panel" class="hidden zine-card p-4 bg-sageSoft space-y-4">
         <div class="flex items-center justify-between gap-2 border-b-[1.5px] border-ink/15 pb-2.5">
           <div>
-            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-sage">Mode Driver Aktif</span>
-            <h2 class="font-serif font-bold text-[19px] text-ink leading-tight">Panel Kontrol David</h2>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-sage">Mode Driver</span>
+            <h2 class="font-serif font-bold text-[19px] text-ink leading-tight">Panel Driver (David)</h2>
           </div>
           <button
             id="btn-exit-driver"
             type="button"
             class="zine-btn bg-card text-ink text-[11px] font-bold px-2.5 py-1"
           >
-            Keluar Mode Driver
+            Keluar
           </button>
         </div>
 
-        <!-- Passenger's Fairway Nine Vote -->
-        <div class="bg-card border-[1.5px] border-ink rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-          <span class="text-[11.5px] font-semibold text-muted">Pilihan Fairway Nine dia:</span>
-          <span id="driver-fairway-badge" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-paper border border-ink text-ink">
-            Belum pilih
-          </span>
+        <!-- Passenger Push Status & Fairway Nine Choice -->
+        <div class="space-y-2">
+          <div class="bg-card border-[1.5px] border-ink rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="text-[11.5px] font-semibold text-muted">Push Notif Penumpang:</span>
+            <span id="driver-push-status" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-paper border border-ink text-muted">
+              Belum Aktif
+            </span>
+          </div>
+          <div class="bg-card border-[1.5px] border-ink rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="text-[11.5px] font-semibold text-muted">Pilihan Fairway Nine:</span>
+            <span id="driver-fairway-badge" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-paper border border-ink text-ink">
+              Belum pilih
+            </span>
+          </div>
         </div>
 
         <!-- 8 Status Buttons -->
@@ -297,14 +323,17 @@
             2. Kirim Ping Cepat ke Penumpang
           </p>
           <div class="flex flex-wrap gap-1.5 mb-2.5">
-            <button type="button" data-driver-ping="Udah OTW ya!" class="driver-ping-btn text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-card border-[1.5px] border-ink text-ink hover:bg-butter cursor-pointer">
-              Udah OTW ya!
+            <button type="button" data-driver-ping="Aku udah OTW ya!" class="driver-ping-btn text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-card border-[1.5px] border-ink text-ink hover:bg-butter cursor-pointer">
+              Aku udah OTW ya!
             </button>
-            <button type="button" data-driver-ping="Macet dikit nih" class="driver-ping-btn text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-card border-[1.5px] border-ink text-ink hover:bg-butter cursor-pointer">
-              Macet dikit nih
+            <button type="button" data-driver-ping="Macet dikit nih, sabar ya" class="driver-ping-btn text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-card border-[1.5px] border-ink text-ink hover:bg-butter cursor-pointer">
+              Macet dikit nih, sabar ya
             </button>
             <button type="button" data-driver-ping="Udah di depan kost!" class="driver-ping-btn text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-card border-[1.5px] border-ink text-ink hover:bg-butter cursor-pointer">
               Udah di depan kost!
+            </button>
+            <button type="button" data-driver-ping="Jangan lupa jaket ya" class="driver-ping-btn text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-card border-[1.5px] border-ink text-ink hover:bg-butter cursor-pointer">
+              Jangan lupa jaket ya
             </button>
           </div>
           <form id="driver-msg-form" class="flex gap-2">
@@ -320,7 +349,7 @@
           </form>
         </div>
 
-        <!-- Backup WA Ping -->
+        <!-- Fallback WA Ping -->
         <div class="border-t-[1.5px] border-dashed border-ink/20 pt-3">
           <button
             id="btn-wa-ping"
@@ -335,7 +364,7 @@
         </div>
       </article>
 
-      <!-- MAIN STATUS & DRIVER PROFILE CARD -->
+      <!-- STATUS CARD -->
       <article class="zine-card p-4">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <span id="status-badge" class="font-mono text-[10.5px] font-bold tracking-wide uppercase px-2.5 py-1 rounded-full bg-sageSoft border-[1.5px] border-ink text-sage">
@@ -346,19 +375,19 @@
           </span>
         </div>
 
-        <p id="status-text" class="font-serif text-[21px] leading-snug text-ink mb-4">
+        <p id="status-text" class="font-serif font-bold text-[21px] leading-snug text-ink mb-4">
           Lagi siap-siap &amp; panasin motor
         </p>
 
-        <!-- Motorbike Progress Track (4 Stops) -->
-        <div class="pt-6 pb-2 px-1 mb-4">
+        <!-- Minimalist Horizontal Route Progress Bar -->
+        <div class="pt-6 pb-2 px-1">
           <div class="relative">
             <div class="h-[3px] bg-ink/15 rounded-full w-full"></div>
             <div id="route-fill" class="h-[3px] bg-sage rounded-full absolute top-0 left-0 transition-all duration-500" style="width: 0%;"></div>
 
-            <!-- Moving Motorbike Marker -->
+            <!-- Moving Motorcycle Icon -->
             <div id="motor-marker" class="motor-marker absolute -top-7 -translate-x-1/2" style="left: 0%;">
-              <div class="bg-paper border-[1.5px] border-ink rounded-md px-1.5 py-0.5 shadow-[1.5px_1.5px_0px_#1D1D1B]">
+              <div class="bg-paper border-[1.5px] border-ink rounded-md px-1.5 py-0.5 shadow-[1.5px_1.5px_0px_#1F1F1D]">
                 <svg class="w-4 h-4 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="5.5" cy="16.5" r="3"></circle>
                   <circle cx="18.5" cy="16.5" r="3"></circle>
@@ -369,7 +398,7 @@
               </div>
             </div>
 
-            <!-- 4 Milestone Dots -->
+            <!-- 4 Stop Dots -->
             <div class="flex justify-between items-center relative -top-[6px]">
               <span class="stop-dot w-3 h-3 rounded-full border-[1.5px] border-ink bg-sage"></span>
               <span class="stop-dot w-3 h-3 rounded-full border-[1.5px] border-ink bg-card"></span>
@@ -385,49 +414,48 @@
             <span class="text-right">Spazio</span>
           </div>
         </div>
+      </article>
 
-        <!-- Driver Profile (Tap avatar 5x to toggle Driver Mode) -->
-        <div class="border-t-[1.5px] border-dashed border-ink/20 pt-3.5">
-          <div class="flex items-center gap-3 mb-3">
-            <button
-              id="btn-driver-avatar"
-              type="button"
-              aria-label="Profil Driver David"
-              class="w-12 h-12 rounded-full bg-butter border-[1.5px] border-ink flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
-            >
-              <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8.5" r="3.5"></circle>
-                <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"></path>
-              </svg>
-            </button>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-[16px] font-bold text-ink truncate">David</h2>
-                <span class="font-mono text-[11px] font-bold text-ink bg-paper border-[1.5px] border-ink px-2 py-0.5 rounded-md shrink-0">
-                  5.0 ★
-                </span>
-              </div>
-              <p class="text-[11.5px] text-muted mt-0.5">
-                Driver Eksklusif NYE • Armada Motor Pribadi
-              </p>
+      <!-- DRIVER PROFILE CARD -->
+      <article class="zine-card p-4">
+        <div class="flex items-center gap-3 mb-3">
+          <button
+            id="btn-driver-avatar"
+            type="button"
+            aria-label="Profil Driver David"
+            class="w-12 h-12 rounded-full bg-butter border-[1.5px] border-ink flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
+          >
+            <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="3.5"></circle>
+              <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"></path>
+            </svg>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-[16px] font-bold text-ink truncate">David</h2>
+              <span class="font-mono text-[11px] font-bold text-ink bg-paper border-[1.5px] border-ink px-2 py-0.5 rounded-md shrink-0">
+                5.0 ★
+              </span>
             </div>
+            <p class="text-[11.5px] text-muted mt-0.5">
+              Driver Eksklusif NYE • Armada Motor Pribadi
+            </p>
           </div>
+        </div>
 
-          <!-- 4 Driver Facility Tags -->
-          <div class="flex flex-wrap gap-1.5">
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Nyetir kalem &amp; aman</span>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Anti-macet malam tahun baru</span>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Siap jadi fotografer dadakan</span>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Antar jemput sampai depan kost</span>
-          </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Nyetir kalem &amp; aman</span>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Anti-macet malam tahun baru</span>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Siap jadi fotografer dadakan</span>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-paper border border-ink text-ink">Antar jemput sampai depan kost</span>
         </div>
       </article>
 
-      <!-- RIWAYAT PESAN TERAKHIR CARD -->
+      <!-- RECENT MESSAGE / PING CARD -->
       <article class="zine-card-paper p-3.5">
         <div class="flex items-center justify-between gap-2 mb-1">
           <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted">
-            Riwayat Pesan Terakhir
+            Pesan Terakhir
           </span>
           <span id="last-msg-time" class="font-mono text-[10px] text-muted">—</span>
         </div>
@@ -437,13 +465,12 @@
         </p>
       </article>
 
-      <!-- PASSENGER MODE CONTROLS -->
+      <!-- PASSENGER VIEW CONTROLS -->
       <div id="passenger-controls" class="space-y-4">
-        <!-- Kirim Pesan Cepat ke Driver -->
         <article class="zine-card p-4 space-y-3">
           <div>
             <p class="text-[13.5px] font-bold text-ink">Kirim Pesan Cepat ke Driver</p>
-            <p class="text-[11.5px] text-muted">Langsung muncul notifikasi di HP David.</p>
+            <p class="text-[11.5px] text-muted">Langsung masuk sebagai notifikasi di HP David.</p>
           </div>
 
           <div class="flex flex-wrap gap-1.5">
@@ -473,7 +500,7 @@
           <p id="passenger-sent-note" class="hidden text-[11.5px] font-semibold text-sage"></p>
         </article>
 
-        <!-- Keputusan Fairway Nine Mall -->
+        <!-- Fairway Nine Decision Card -->
         <article class="zine-card-paper p-4">
           <p class="text-[13.5px] font-bold text-ink mb-2.5">
             Keputusan Fairway Nine Mall nanti?
@@ -506,26 +533,26 @@
           Rute &amp; Jadwal
         </h2>
         <p class="text-[12.5px] text-muted mt-0.5">
-          4 titik perjalanan malam tahun baru di Surabaya Barat. Centang kalau sudah terlewati.
+          4 titik perjalanan malam tahun baru di Surabaya Barat.
         </p>
       </div>
 
-      <div id="route-list" class="space-y-3">
+      <div class="space-y-3">
         <!-- Stop 1 -->
         <article class="zine-card p-4">
           <div class="flex items-start gap-3">
-            <input type="checkbox" data-route-id="stop-1" class="route-checkbox mt-1 w-4 h-4 accent-[#2D6A4F] cursor-pointer shrink-0" />
+            <input type="checkbox" data-route-id="stop-1" class="route-checkbox mt-1 w-4 h-4 accent-[#3B6E52] cursor-pointer shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
                 <span class="font-mono text-[11px] font-bold text-brick">19.00 WIB</span>
                 <a href="https://maps.app.goo.gl/er8pf429ZYMc96UVA?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ink bg-butter border-[1.5px] border-ink rounded-lg px-2.5 py-0.5 hover:bg-paper transition-colors">
-                  <span>Buka di Google Maps</span>
+                  <span>Buka Maps</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
               <h3 class="route-title text-[15px] font-bold text-ink">1. Jemput di Kost</h3>
               <p class="text-[12.5px] text-muted mt-0.5">
-                Titik penjemputan awal. Berangkat santai naik motor sebelum puncak macet.
+                Titik penjemputan awal sebelum puncak macet malam tahun baru.
               </p>
             </div>
           </div>
@@ -534,18 +561,18 @@
         <!-- Stop 2 -->
         <article class="zine-card p-4">
           <div class="flex items-start gap-3">
-            <input type="checkbox" data-route-id="stop-2" class="route-checkbox mt-1 w-4 h-4 accent-[#2D6A4F] cursor-pointer shrink-0" />
+            <input type="checkbox" data-route-id="stop-2" class="route-checkbox mt-1 w-4 h-4 accent-[#3B6E52] cursor-pointer shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
                 <span class="font-mono text-[11px] font-bold text-brick">19.30 – 21.15 WIB</span>
                 <a href="https://maps.app.goo.gl/9FXJYXUYG96r8rzE9?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ink bg-butter border-[1.5px] border-ink rounded-lg px-2.5 py-0.5 hover:bg-paper transition-colors">
-                  <span>Buka di Google Maps</span>
+                  <span>Buka Maps</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
-              <h3 class="route-title text-[15px] font-bold text-ink">2. Cafe JJ Lake</h3>
+              <h3 class="route-title text-[15px] font-bold text-ink">2. JJ Lake Cafe</h3>
               <p class="text-[12.5px] text-muted mt-0.5">
-                Ngobrol santai &amp; main Kartu Ngobrol di tepi danau.
+                Ngobrol santai &amp; ngopi sambil main Kartu Ngobrol.
               </p>
             </div>
           </div>
@@ -554,18 +581,18 @@
         <!-- Stop 3 -->
         <article class="zine-card p-4">
           <div class="flex items-start gap-3">
-            <input type="checkbox" data-route-id="stop-3" class="route-checkbox mt-1 w-4 h-4 accent-[#2D6A4F] cursor-pointer shrink-0" />
+            <input type="checkbox" data-route-id="stop-3" class="route-checkbox mt-1 w-4 h-4 accent-[#3B6E52] cursor-pointer shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
                 <span class="font-mono text-[11px] font-bold text-brick">21.15 – 22.00 WIB</span>
                 <a href="https://maps.app.goo.gl/canDQjFpsKrr7BAf7?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ink bg-butter border-[1.5px] border-ink rounded-lg px-2.5 py-0.5 hover:bg-paper transition-colors">
-                  <span>Buka di Google Maps</span>
+                  <span>Buka Maps</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
-              <h3 class="route-title text-[15px] font-bold text-ink">3. Fairway Nine Mall (Opsional)</h3>
+              <h3 class="route-title text-[15px] font-bold text-ink">3. Fairway Nine Mall</h3>
               <p class="text-[12.5px] text-muted mt-0.5">
-                Jalan santai kalau masih kepagian sebelum ke Spazio.
+                Opsional, jalan santai kalau masih kepagian sebelum ke Spazio.
               </p>
             </div>
           </div>
@@ -574,18 +601,18 @@
         <!-- Stop 4 -->
         <article class="zine-card p-4">
           <div class="flex items-start gap-3">
-            <input type="checkbox" data-route-id="stop-4" class="route-checkbox mt-1 w-4 h-4 accent-[#2D6A4F] cursor-pointer shrink-0" />
+            <input type="checkbox" data-route-id="stop-4" class="route-checkbox mt-1 w-4 h-4 accent-[#3B6E52] cursor-pointer shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 flex-wrap mb-1">
                 <span class="font-mono text-[11px] font-bold text-brick">22.30 – 00.15 WIB</span>
                 <a href="https://maps.app.goo.gl/2yz6zicWvTJHkoKs7?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-ink bg-butter border-[1.5px] border-ink rounded-lg px-2.5 py-0.5 hover:bg-paper transition-colors">
-                  <span>Buka di Google Maps</span>
+                  <span>Buka Maps</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
               <h3 class="route-title text-[15px] font-bold text-ink">4. Spazio Building</h3>
               <p class="text-[12.5px] text-muted mt-0.5">
-                Nonton DJ &amp; Fireworks 00.00 WIB menuju tahun 2027!
+                DJ &amp; Fireworks 00.00 menyambut tahun 2027!
               </p>
             </div>
           </div>
@@ -605,7 +632,7 @@
       </div>
 
       <!-- Category Filter Pills -->
-      <div id="card-category-pills" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter kategori kartu">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter kategori kartu">
         <button type="button" data-cat="Semua" class="cat-pill text-[11px] font-bold px-2.5 py-1 rounded-full border-[1.5px] border-ink bg-ink text-card cursor-pointer transition-colors">
           Semua
         </button>
@@ -626,7 +653,7 @@
         </button>
       </div>
 
-      <!-- Stacked Playing Card -->
+      <!-- Interactive Stacked Card -->
       <div class="relative pt-2 pb-1">
         <div class="absolute inset-x-3 top-0 bottom-3 bg-butter border-[1.5px] border-ink rounded-[14px] -rotate-1 pointer-events-none"></div>
         <div class="absolute inset-x-1.5 top-1 bottom-2 bg-paper border-[1.5px] border-ink rounded-[14px] rotate-1 pointer-events-none"></div>
@@ -636,7 +663,7 @@
           role="button"
           tabindex="0"
           aria-label="Ketuk untuk ganti kartu"
-          class="relative zine-card min-h-[225px] p-5 flex flex-col justify-between cursor-pointer select-none"
+          class="relative zine-card min-h-[220px] p-5 flex flex-col justify-between cursor-pointer select-none"
         >
           <div class="flex items-center justify-between gap-2">
             <span id="card-tag" class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-butter border-[1.5px] border-ink text-ink">
@@ -658,22 +685,13 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <button
-          id="btn-random-card"
-          type="button"
-          class="zine-btn py-2.5 px-3 bg-card text-ink font-bold text-[12.5px] flex items-center justify-center"
-        >
-          Acak Kartu
-        </button>
-        <button
-          id="btn-next-card"
-          type="button"
-          class="zine-btn py-2.5 px-3 bg-sage text-card font-bold text-[12.5px] flex items-center justify-center"
-        >
-          Kartu Berikutnya →
-        </button>
-      </div>
+      <button
+        id="btn-random-card"
+        type="button"
+        class="zine-btn w-full py-2.5 px-4 bg-sage text-card font-bold text-[13px] flex items-center justify-center"
+      >
+        Acak Kartu Lain
+      </button>
 
       <!-- LEMPAR KOIN -->
       <article class="zine-card-paper p-4">
@@ -682,7 +700,7 @@
             <h3 class="font-serif italic font-bold text-[20px] text-ink">Lempar Koin</h3>
             <p class="text-[12px] text-muted mt-0.5">Biar nggak bingung mutusin hal spontan.</p>
           </div>
-          <div id="coin-disc" class="w-12 h-12 rounded-full bg-butter border-[1.5px] border-ink shadow-[2px_2px_0px_#1D1D1B] flex items-center justify-center shrink-0">
+          <div id="coin-disc" class="w-12 h-12 rounded-full bg-butter border-[1.5px] border-ink shadow-[2px_2px_0px_#1F1F1D] flex items-center justify-center shrink-0">
             <span id="coin-face" class="font-mono text-[11px] font-bold text-ink">A/B</span>
           </div>
         </div>
@@ -731,7 +749,7 @@
     </footer>
   </main>
 
-  <!-- ================= APP LOGIC & FIREBASE v10.12.2 ================= -->
+  <!-- ================= APP LOGIC, FIREBASE & WEB PUSH ================= -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
@@ -744,11 +762,11 @@
       { badge: 'PERSIAPAN', message: 'Lagi siap-siap & panasin motor', progress: 0, activeDot: 0 },
       { badge: 'OTW JEMPUT', message: 'Udah meluncur ke kost, tunggu sebentar ya', progress: 12, activeDot: 0 },
       { badge: 'MACET DIKIT', message: 'Kena macet tipis malam tahun baru, sabar ya', progress: 22, activeDot: 0 },
-      { badge: 'TIBA DI KOST', message: 'Driver udah di depan kost! Boleh turun santai', progress: 33, activeDot: 0 },
-      { badge: 'OTW JJ LAKE', message: 'Meluncur santai ke Cafe JJ Lake', progress: 48, activeDot: 1 },
-      { badge: 'DI JJ LAKE', message: 'Lagi nongkrong & ngobrol santai di JJ Lake', progress: 62, activeDot: 1 },
-      { badge: 'OPSIONAL', message: 'Mampir santai ke Fairway Nine Mall dulu', progress: 80, activeDot: 2 },
-      { badge: 'SPAZIO NYE', message: 'Udah di Spazio! Siap nonton DJ & Fireworks 00.00', progress: 100, activeDot: 3 },
+      { badge: 'DEKAT KOST', message: 'Sebentar lagi sampai area kost!', progress: 28, activeDot: 0 },
+      { badge: 'DI DEPAN KOST', message: 'Driver udah di depan kost! Boleh turun santai', progress: 34, activeDot: 0 },
+      { badge: 'MENUJU JJ LAKE', message: 'Meluncur santai ke JJ Lake Cafe', progress: 50, activeDot: 1 },
+      { badge: 'DI JJ LAKE', message: 'Lagi ngopi & ngobrol santai di JJ Lake', progress: 66, activeDot: 1 },
+      { badge: 'MENUJU SPAZIO', message: 'Gas ke Spazio buat DJ & Fireworks 00.00!', progress: 100, activeDot: 3 },
     ];
 
     const CONVERSATION_CARDS = [
@@ -804,8 +822,14 @@
     ========================================================================= */
     const urlParams = new URLSearchParams(window.location.search);
     let isDriverMode = urlParams.get('driver') === 'david';
-    let currentStatusIdx = 0;
-    let fairwayVote = null; // 'gas' | 'skip' | null
+
+    const currentState = {
+      statusIndex: 0,
+      fairwayVote: null,
+      passengerSub: null,
+      driverSub: null,
+    };
+
     let lastProcessedEventId = null;
     let isInitialSnapshot = true;
 
@@ -819,8 +843,26 @@
     let trackerDocRef = null;
 
     /* =========================================================================
-       3. AUDIO & NOTIFICATION HELPERS
+       3. AUDIO, PUSH & NOTIFICATION HELPERS
     ========================================================================= */
+    function isIosOutsideStandalone() {
+      const ua = window.navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      return isIOS && !isStandalone;
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
     function playChime() {
       if (!soundEnabled) return;
       try {
@@ -832,7 +874,7 @@
           audioCtx.resume();
         }
         const now = audioCtx.currentTime;
-        const notes = [587.33, 880.0]; // Soft D5 -> A5 chime
+        const notes = [587.33, 880.0];
         notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -863,16 +905,83 @@
         try { navigator.vibrate([120, 60, 120]); } catch (_) {}
       }
 
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(title, { body });
-        } catch (_) {}
-      }
-
       clearTimeout(notifTimeout);
       notifTimeout = setTimeout(() => {
         banner.classList.remove('show');
       }, 5000);
+    }
+
+    async function sendBackgroundPush(targetSubJson, title, body) {
+      if (!targetSubJson) return;
+      try {
+        const subscription = typeof targetSubJson === 'string' ? JSON.parse(targetSubJson) : targetSubJson;
+        await fetch('/api/push', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscription, title, body }),
+        });
+      } catch (err) {
+        console.warn('Background push failed:', err);
+      }
+    }
+
+    async function enableSoundAndPush() {
+      soundEnabled = true;
+      playChime();
+
+      // Show iOS Add to Home Screen tip if opened in regular iOS Safari
+      if (isIosOutsideStandalone()) {
+        document.getElementById('ios-tip-banner').classList.remove('hidden');
+      }
+
+      const btnLabel = document.getElementById('notif-btn-label');
+
+      if (!('Notification' in window)) {
+        btnLabel.textContent = 'Suara Aktif ✓';
+        showNotifBanner('Suara Aktif', 'Banner & bunyi notifikasi sudah aktif.');
+        return;
+      }
+
+      try {
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+          btnLabel.textContent = 'Suara Aktif ✓';
+          showNotifBanner('Suara Aktif', 'Izin notif sistem belum aktif, banner tetap jalan saat web dibuka.');
+          return;
+        }
+
+        // Register Service Worker & Web Push subscription
+        if ('serviceWorker' in navigator && 'PushManager' in window) {
+          const registration = await navigator.serviceWorker.register('/sw.js');
+          await navigator.serviceWorker.ready;
+
+          const res = await fetch('/api/push');
+          if (res.ok) {
+            const { publicKey } = await res.json();
+            if (publicKey) {
+              let subscription = await registration.pushManager.getSubscription();
+              if (!subscription) {
+                subscription = await registration.pushManager.subscribe({
+                  userVisibleOnly: true,
+                  applicationServerKey: urlBase64ToUint8Array(publicKey),
+                });
+              }
+
+              const subField = isDriverMode ? 'driverSub' : 'passengerSub';
+              const subString = JSON.stringify(subscription);
+              currentState[subField] = subString;
+              await syncToFirestore({ [subField]: subString });
+            }
+          }
+        }
+
+        btnLabel.textContent = 'Notif Aktif ✓';
+        showNotifBanner('Notif Aktif ✓', 'Notifikasi suara & background push sudah siap!');
+      } catch (err) {
+        console.warn('Push setup fallback:', err);
+        btnLabel.textContent = 'Notif Aktif ✓';
+        showNotifBanner('Notif Aktif ✓', 'Suara & banner notifikasi sudah aktif.');
+      }
     }
 
     function formatTimeNow() {
@@ -891,11 +1000,7 @@
       };
 
       Object.keys(panels).forEach((key) => {
-        if (key === tabName) {
-          panels[key].classList.remove('hidden');
-        } else {
-          panels[key].classList.add('hidden');
-        }
+        panels[key].classList.toggle('hidden', key !== tabName);
       });
 
       document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -912,18 +1017,25 @@
       const driverPanel = document.getElementById('driver-control-panel');
       const passengerControls = document.getElementById('passenger-controls');
 
-      if (isDriverMode) {
-        driverPanel.classList.remove('hidden');
-        passengerControls.classList.add('hidden');
-      } else {
-        driverPanel.classList.add('hidden');
-        passengerControls.classList.remove('hidden');
-      }
+      driverPanel.classList.toggle('hidden', !isDriverMode);
+      passengerControls.classList.toggle('hidden', isDriverMode);
+      renderPassengerPushBadge();
+    }
+
+    function renderPassengerPushBadge() {
+      const badge = document.getElementById('driver-push-status');
+      if (!badge) return;
+      const isActive = Boolean(currentState.passengerSub);
+      badge.textContent = isActive ? 'Aktif' : 'Belum Aktif';
+      badge.classList.toggle('bg-sage', isActive);
+      badge.classList.toggle('text-card', isActive);
+      badge.classList.toggle('bg-paper', !isActive);
+      badge.classList.toggle('text-muted', !isActive);
     }
 
     function renderStatusUI(idx) {
       const safeIdx = Math.max(0, Math.min(STATUS_STAGES.length - 1, idx));
-      currentStatusIdx = safeIdx;
+      currentState.statusIndex = safeIdx;
       const stage = STATUS_STAGES[safeIdx];
 
       document.getElementById('status-badge').textContent = stage.badge;
@@ -934,14 +1046,12 @@
       document.getElementById('route-fill').style.width = stage.progress + '%';
       document.getElementById('motor-marker').style.left = stage.progress + '%';
 
-      const dots = document.querySelectorAll('.stop-dot');
-      dots.forEach((dot, i) => {
+      document.querySelectorAll('.stop-dot').forEach((dot, i) => {
         const reached = i <= stage.activeDot;
         dot.classList.toggle('bg-sage', reached);
         dot.classList.toggle('bg-card', !reached);
       });
 
-      // Highlight active status button in Driver Panel
       document.querySelectorAll('.driver-status-btn').forEach((btn) => {
         const active = Number(btn.dataset.idx) === safeIdx;
         btn.classList.toggle('bg-sage', active);
@@ -969,7 +1079,7 @@
     }
 
     function renderFairwayUI(vote) {
-      fairwayVote = vote;
+      currentState.fairwayVote = vote;
       const badge = document.getElementById('driver-fairway-badge');
       const feedback = document.getElementById('fairway-feedback');
 
@@ -1009,7 +1119,7 @@
     }
 
     /* =========================================================================
-       5. FIREBASE SYNC HELPERS (NON-BLOCKING & SAFE)
+       5. FIREBASE SYNC & ACTIONS
     ========================================================================= */
     async function syncToFirestore(payload) {
       if (!trackerDocRef) return;
@@ -1041,6 +1151,8 @@
         lastEventBody: msgText,
         lastEventTime: timeStr,
       });
+
+      sendBackgroundPush(currentState.passengerSub, 'David (Driver)', msgText);
     }
 
     function sendDriverMessage(text) {
@@ -1060,6 +1172,8 @@
         lastEventBody: clean,
         lastEventTime: timeStr,
       });
+
+      sendBackgroundPush(currentState.passengerSub, 'David (Driver)', clean);
     }
 
     function sendPassengerMessage(text) {
@@ -1081,6 +1195,8 @@
         lastEventBody: clean,
         lastEventTime: timeStr,
       });
+
+      sendBackgroundPush(currentState.driverSub, 'Penumpang', clean);
     }
 
     function voteFairway(choice) {
@@ -1089,17 +1205,20 @@
       const timeStr = formatTimeNow();
       const eventId = 'evt_' + Date.now();
       lastProcessedEventId = eventId;
+      const msgText = `Memilih: ${label}`;
 
-      renderLastMessage('Penumpang', `Memilih: ${label}`, timeStr);
+      renderLastMessage('Penumpang', msgText, timeStr);
 
       syncToFirestore({
         fairwayVote: choice,
         lastEventId: eventId,
         lastEventSender: 'passenger',
         lastEventSenderLabel: 'Penumpang',
-        lastEventBody: `Memilih: ${label}`,
+        lastEventBody: msgText,
         lastEventTime: timeStr,
       });
+
+      sendBackgroundPush(currentState.driverSub, 'Penumpang', msgText);
     }
 
     /* =========================================================================
@@ -1169,25 +1288,16 @@
       renderCard(true);
     }
 
-    function nextCard() {
+    function nextRandomCard() {
+      if (cardDeck.length <= 1) {
+        renderCard(true);
+        return;
+      }
       cardIdx++;
       if (cardIdx >= cardDeck.length) {
         cardDeck = buildDeck(currentCategory);
         cardIdx = 0;
       }
-      renderCard(true);
-    }
-
-    function randomCard() {
-      if (cardDeck.length <= 1) {
-        renderCard(true);
-        return;
-      }
-      let nextIdx = cardIdx;
-      while (nextIdx === cardIdx) {
-        nextIdx = Math.floor(Math.random() * cardDeck.length);
-      }
-      cardIdx = nextIdx;
       renderCard(true);
     }
 
@@ -1244,26 +1354,19 @@
     }
 
     /* =========================================================================
-       9. BIND ALL EVENT LISTENERS (GUARANTEED INTERACTIVE)
+       9. BIND ALL UI EVENTS SYNCHRONOUSLY FIRST
     ========================================================================= */
     function bindEvents() {
-      // Tabs
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Enable Sound & Notification
-      document.getElementById('btn-enable-notif').addEventListener('click', async () => {
-        soundEnabled = true;
-        playChime();
-        if ('Notification' in window && Notification.permission === 'default') {
-          try { await Notification.requestPermission(); } catch (_) {}
-        }
-        document.getElementById('notif-btn-label').textContent = 'Suara & Notif Aktif';
-        showNotifBanner('Notifikasi Aktif', 'Suara & banner notif sudah siap digunakan.');
+      document.getElementById('btn-enable-notif').addEventListener('click', enableSoundAndPush);
+
+      document.getElementById('btn-dismiss-ios-tip').addEventListener('click', () => {
+        document.getElementById('ios-tip-banner').classList.add('hidden');
       });
 
-      // Hide banner on click
       document.getElementById('notif-banner').addEventListener('click', () => {
         document.getElementById('notif-banner').classList.remove('show');
       });
@@ -1277,7 +1380,7 @@
           isDriverMode = !isDriverMode;
           renderDriverModeUI();
           showNotifBanner(
-            isDriverMode ? 'Mode Driver Aktif' : 'Mode Penumpang Aktif',
+            isDriverMode ? 'Panel Driver Aktif' : 'Mode Penumpang Aktif',
             isDriverMode ? 'Panel kontrol David sekarang terbuka.' : 'Kembali ke tampilan penumpang.'
           );
         } else {
@@ -1285,18 +1388,15 @@
         }
       });
 
-      // Exit Driver Mode button
       document.getElementById('btn-exit-driver').addEventListener('click', () => {
         isDriverMode = false;
         renderDriverModeUI();
       });
 
-      // Driver quick pings
       document.querySelectorAll('.driver-ping-btn').forEach((btn) => {
         btn.addEventListener('click', () => sendDriverMessage(btn.dataset.driverPing));
       });
 
-      // Driver custom message form
       document.getElementById('driver-msg-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const input = document.getElementById('driver-custom-input');
@@ -1306,19 +1406,16 @@
         }
       });
 
-      // Backup WhatsApp ping
       document.getElementById('btn-wa-ping').addEventListener('click', () => {
-        const stage = STATUS_STAGES[currentStatusIdx];
+        const stage = STATUS_STAGES[currentState.statusIndex];
         const text = `Update Driver David: [${stage.badge}] ${stage.message}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
       });
 
-      // Passenger quick messages
       document.querySelectorAll('.passenger-quick-btn').forEach((btn) => {
         btn.addEventListener('click', () => sendPassengerMessage(btn.dataset.passengerMsg));
       });
 
-      // Passenger custom message form
       document.getElementById('passenger-msg-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const input = document.getElementById('passenger-custom-input');
@@ -1328,20 +1425,16 @@
         }
       });
 
-      // Fairway Nine voting
       document.querySelectorAll('.fairway-btn').forEach((btn) => {
         btn.addEventListener('click', () => voteFairway(btn.dataset.fairway));
       });
 
-      // Kartu Ngobrol filters & controls
       document.querySelectorAll('.cat-pill').forEach((btn) => {
         btn.addEventListener('click', () => filterCards(btn.dataset.cat));
       });
-      document.getElementById('active-card').addEventListener('click', nextCard);
-      document.getElementById('btn-next-card').addEventListener('click', nextCard);
-      document.getElementById('btn-random-card').addEventListener('click', randomCard);
 
-      // Lempar Koin
+      document.getElementById('active-card').addEventListener('click', nextRandomCard);
+      document.getElementById('btn-random-card').addEventListener('click', nextRandomCard);
       document.getElementById('btn-flip-coin').addEventListener('click', flipCoin);
     }
 
@@ -1358,7 +1451,6 @@
     tickCountdowns();
     setInterval(tickCountdowns, 1000);
 
-    // Initialize Firebase safely inside try/catch
     try {
       const firebaseConfig = {
         apiKey: "AIzaSyBOmlT-rH710GNWxkcR4P0Lu3DCWykNn-k",
@@ -1393,6 +1485,13 @@
           if (data.fairwayVote) {
             renderFairwayUI(data.fairwayVote);
           }
+          if (typeof data.passengerSub !== 'undefined') {
+            currentState.passengerSub = data.passengerSub;
+            renderPassengerPushBadge();
+          }
+          if (typeof data.driverSub !== 'undefined') {
+            currentState.driverSub = data.driverSub;
+          }
           if (data.lastEventBody) {
             renderLastMessage(
               data.lastEventSenderLabel || 'Update',
@@ -1401,7 +1500,7 @@
             );
           }
 
-          // Trigger notification banner only for new events from the other side
+          // Floating banner + chime for live events from the other role
           if (data.lastEventId && data.lastEventId !== lastProcessedEventId) {
             lastProcessedEventId = data.lastEventId;
             if (!isInitialSnapshot) {
